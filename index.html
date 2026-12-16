@@ -413,8 +413,22 @@ button {
 }
 
 .benefit-icon {
+    width: 42px;
+    height: 42px;
     font-size: 23px;
     margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* UNITY LOGO */
+
+.benefit-icon img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    display: block;
 }
 
 .benefit h3 {
@@ -558,6 +572,8 @@ button {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header class="navbar">
     <a href="#" class="logo">XENON<span>SHOP</span></a>
 
@@ -573,6 +589,8 @@ button {
 </header>
 
 <main>
+
+<!-- HERO -->
 
 <section class="hero">
     <div class="hero-glow"></div>
@@ -611,6 +629,8 @@ button {
         </div>
     </div>
 </section>
+
+<!-- PRODUCTS -->
 
 <section class="section" id="products">
 
@@ -666,7 +686,6 @@ button {
             </div>
         </article>
 
-
         <!-- PRODUCT TWO: Z.E.N.O.X GAME PROTECTION -->
 
         <article class="product-card" data-category="software">
@@ -702,7 +721,6 @@ button {
             </div>
         </article>
 
-
         <!-- PRODUCT THREE: CREATOR ESSENTIALS -->
 
         <article class="product-card" data-category="assets">
@@ -735,6 +753,7 @@ button {
     </div>
 </section>
 
+<!-- ABOUT -->
 
 <section class="section" id="about">
 
@@ -756,9 +775,15 @@ button {
             </p>
         </div>
 
+        <!-- UNITY LOGO: MADE FOR CREATORS -->
+
         <div class="benefit">
-            <div class="benefit-icon">⌘</div>
+            <div class="benefit-icon">
+                <img src="Unity.png" alt="Unity Logo">
+            </div>
+
             <h3>Made for Creators</h3>
+
             <p>
                 Tools and resources built around development
                 and creativity.
@@ -779,6 +804,8 @@ button {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="footer">
 
     <a href="#" class="logo">XENON<span>SHOP</span></a>
@@ -791,6 +818,8 @@ button {
     </div>
 
 </footer>
+
+<!-- TOAST -->
 
 <div class="toast" id="toast"></div>
 
