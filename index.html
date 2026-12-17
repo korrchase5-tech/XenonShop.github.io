@@ -13,7 +13,6 @@
 <style>
 :root {
     --green: #42ff91;
-    --green-dark: #13c96b;
     --bg: #070a08;
     --panel: #101612;
     --muted: #89968e;
@@ -26,9 +25,7 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background: var(--bg);
@@ -48,15 +45,8 @@ body::before {
         radial-gradient(ellipse at 85% 35%, rgba(0,180,85,.09), transparent 35%);
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
 
 /* NAVIGATION */
 
@@ -67,7 +57,7 @@ button {
     justify-content: space-between;
     padding: 0 8%;
     border-bottom: 1px solid var(--border);
-    background: rgba(7,10,8,.8);
+    background: rgba(7,10,8,.85);
     backdrop-filter: blur(20px);
     position: sticky;
     top: 0;
@@ -80,9 +70,7 @@ button {
     letter-spacing: -1.5px;
 }
 
-.logo span {
-    color: var(--green);
-}
+.logo span { color: var(--green); }
 
 .nav-links {
     display: flex;
@@ -96,9 +84,7 @@ button {
     transition: .2s;
 }
 
-.nav-links a:hover {
-    color: var(--green);
-}
+.nav-links a:hover { color: var(--green); }
 
 .nav-actions {
     display: flex;
@@ -115,8 +101,6 @@ button {
     font-weight: 700;
 }
 
-/* DISCORD BUTTON */
-
 .discord-button {
     display: inline-flex;
     align-items: center;
@@ -130,7 +114,6 @@ button {
     font-size: 12px;
     font-weight: 800;
     transition: .25s;
-    white-space: nowrap;
 }
 
 .discord-button img {
@@ -279,11 +262,9 @@ button {
     display: block;
 }
 
-/* SHOP SECTION */
+/* PRODUCTS */
 
-.section {
-    padding: 75px 10%;
-}
+.section { padding: 75px 10%; }
 
 .section-heading {
     display: flex;
@@ -330,13 +311,12 @@ button {
     border-color: var(--green);
 }
 
-/* 3D SPHERICAL CAROUSEL */
+/* CAROUSEL */
 
 .carousel-area {
     position: relative;
     width: 100%;
     perspective: 1500px;
-    perspective-origin: 50% 45%;
     margin-top: 15px;
 }
 
@@ -359,9 +339,6 @@ button {
     transform: translate(-50%, -50%) rotateX(68deg);
     border: 1px solid rgba(66,255,145,.17);
     border-radius: 50%;
-    box-shadow:
-        0 0 30px rgba(66,255,145,.05),
-        inset 0 0 30px rgba(66,255,145,.04);
     pointer-events: none;
 }
 
@@ -374,10 +351,7 @@ button {
     border-radius: 50%;
 }
 
-.orbit::after {
-    inset: -35px 70px;
-    transform: rotateY(65deg);
-}
+.orbit::after { inset: -35px 70px; }
 
 .carousel-glow {
     position: absolute;
@@ -391,28 +365,21 @@ button {
     pointer-events: none;
 }
 
-/* PRODUCT CARDS */
-
 .product-card {
     position: absolute;
     width: 340px;
     left: 50%;
     top: 48%;
     transform-style: preserve-3d;
-    transform-origin: center center;
     border: 1px solid rgba(255,255,255,.1);
     border-radius: 19px;
     overflow: hidden;
     background: linear-gradient(145deg, #17231b, #0a100c 75%);
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.55),
-        inset 0 1px 0 rgba(255,255,255,.05);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
     transition:
         transform .75s cubic-bezier(.2,.8,.2,1),
         opacity .65s ease,
-        filter .65s ease,
-        border-color .4s,
-        box-shadow .5s;
+        filter .65s ease;
     cursor: pointer;
     will-change: transform;
     backface-visibility: hidden;
@@ -420,10 +387,7 @@ button {
 
 .product-card.is-active {
     border-color: rgba(66,255,145,.55);
-    box-shadow:
-        0 35px 100px rgba(0,0,0,.65),
-        0 0 45px rgba(66,255,145,.12),
-        inset 0 1px 0 rgba(255,255,255,.08);
+    box-shadow: 0 35px 100px rgba(0,0,0,.65), 0 0 45px rgba(66,255,145,.12);
 }
 
 .product-image {
@@ -436,15 +400,6 @@ button {
         linear-gradient(145deg, #111b14, #090e0b);
     border-bottom: 1px solid rgba(255,255,255,.07);
     overflow: hidden;
-    position: relative;
-}
-
-.product-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,.06), transparent 45%);
-    pointer-events: none;
 }
 
 .product-image img {
@@ -464,12 +419,9 @@ button {
     font-size: 65px;
     font-weight: 900;
     color: var(--green);
-    text-shadow: 0 0 35px rgba(66,255,145,.4);
 }
 
-.product-info {
-    padding: 23px;
-}
+.product-info { padding: 23px; }
 
 .product-category {
     color: var(--green);
@@ -482,7 +434,6 @@ button {
 .product-info h3 {
     font-size: 19px;
     margin: 12px 0 9px;
-    letter-spacing: -.5px;
 }
 
 .product-info p {
@@ -500,10 +451,7 @@ button {
     gap: 10px;
 }
 
-.price {
-    font-size: 15px;
-    font-weight: 900;
-}
+.price { font-size: 15px; font-weight: 900; }
 
 .add-button {
     border: 1px solid rgba(66,255,145,.25);
@@ -514,15 +462,12 @@ button {
     font-size: 11px;
     font-weight: 800;
     transition: .2s;
-    white-space: nowrap;
 }
 
 .add-button:hover {
     background: var(--green);
     color: #04150b;
 }
-
-/* CAROUSEL CONTROLS */
 
 .carousel-controls {
     display: flex;
@@ -548,7 +493,6 @@ button {
 .carousel-arrow:hover {
     background: var(--green);
     color: #06150b;
-    transform: scale(1.1);
 }
 
 .carousel-counter {
@@ -556,8 +500,6 @@ button {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
-    min-width: 55px;
-    text-align: center;
 }
 
 .carousel-hint {
@@ -567,6 +509,275 @@ button {
     margin-top: 16px;
     letter-spacing: 1px;
     text-transform: uppercase;
+}
+
+/* PRODUCT DETAIL SCREEN */
+
+.product-detail {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(4,8,5,.96);
+    backdrop-filter: blur(25px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 6%;
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .45s ease,
+        visibility .45s ease;
+}
+
+.product-detail.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.detail-container {
+    width: 100%;
+    max-width: 1250px;
+    transform: scale(.88) translateY(35px);
+    opacity: 0;
+    transition:
+        transform .65s cubic-bezier(.16,1,.3,1),
+        opacity .45s ease;
+}
+
+.product-detail.open .detail-container {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.detail-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a4b0a8;
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.back-button:hover { color: var(--green); }
+
+.detail-brand {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--green);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.detail-gallery { min-width: 0; }
+
+.main-preview {
+    width: 100%;
+    height: 440px;
+    border-radius: 18px;
+    border: 1px solid rgba(66,255,145,.18);
+    background:
+        radial-gradient(circle at center, rgba(66,255,145,.12), transparent 65%),
+        linear-gradient(145deg, #131d16, #090e0b);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.main-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: opacity .25s ease, transform .35s ease;
+}
+
+.main-preview img.changing {
+    opacity: 0;
+    transform: scale(.96);
+}
+
+.preview-label {
+    position: absolute;
+    bottom: 17px;
+    left: 18px;
+    padding: 8px 12px;
+    background: rgba(0,0,0,.6);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 7px;
+    color: #c3d0c8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.preview-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.preview-thumb {
+    height: 95px;
+    padding: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #101811;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: .25s;
+}
+
+.preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.preview-thumb:hover,
+.preview-thumb.active {
+    border-color: var(--green);
+    background: rgba(66,255,145,.09);
+    transform: translateY(-3px);
+}
+
+.detail-information {
+    padding: 15px 0;
+}
+
+.detail-category {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.detail-information h1 {
+    font-size: clamp(35px, 4vw, 58px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.05;
+    margin-bottom: 18px;
+}
+
+.detail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(66,255,145,.2);
+    color: var(--green);
+    background: rgba(66,255,145,.07);
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 28px;
+}
+
+.detail-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.detail-description-heading {
+    font-size: 13px;
+    color: white;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.detail-description {
+    color: #a0ada4;
+    font-size: 14px;
+    line-height: 1.9;
+    min-height: 110px;
+    white-space: pre-wrap;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--green);
+    margin-left: 3px;
+    vertical-align: -2px;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.detail-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 27px 0;
+}
+
+.detail-features {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.detail-feature {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 12px;
+    color: #aab5ad;
+}
+
+.detail-feature span {
+    color: var(--green);
+    font-weight: 900;
+}
+
+.detail-action {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.detail-action .primary-button {
+    min-width: 160px;
+    text-align: center;
+}
+
+.detail-note {
+    font-size: 10px;
+    color: #748078;
 }
 
 /* ABOUT */
@@ -589,16 +800,12 @@ button {
     width: 42px;
     height: 42px;
     margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
 }
 
 .benefit-icon img {
     width: 35px;
     height: 35px;
     object-fit: contain;
-    display: block;
 }
 
 .benefit h3 {
@@ -638,9 +845,7 @@ button {
     font-size: 11px;
 }
 
-.footer-links a:hover {
-    color: var(--green);
-}
+.footer-links a:hover { color: var(--green); }
 
 /* TOAST */
 
@@ -659,7 +864,7 @@ button {
     transform: translateY(15px);
     transition: .3s;
     pointer-events: none;
-    z-index: 200;
+    z-index: 700;
 }
 
 .toast.show {
@@ -669,127 +874,58 @@ button {
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
-    .hero-glow {
-        right: -200px;
-    }
-
-    .carousel-stage {
-        height: 550px;
-    }
-
-    .product-card {
-        width: 310px;
-    }
-
-    .orbit {
-        width: 550px;
-    }
-
-    .benefits {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .navbar {
-        padding: 0 4%;
-    }
+@media(max-width: 900px) {
+    .detail-layout { gap: 30px; }
+    .main-preview { height: 350px; }
+    .product-card { width: 310px; }
+    .orbit { width: 550px; }
 }
 
-@media(max-width: 600px) {
-    .navbar {
-        padding: 0 5%;
-        height: 70px;
+@media(max-width: 700px) {
+    .navbar { padding: 0 5%; }
+    .nav-links { gap: 13px; }
+    .nav-links a { font-size: 11px; }
+    .nav-links a:nth-child(2) { display: none; }
+    .cart-button { padding: 9px 10px; font-size: 10px; }
+    .discord-button { padding: 9px; }
+    .discord-button span { display: none; }
+
+    .hero { padding: 80px 7%; }
+    .hero h1 { letter-spacing: -3px; }
+    .stats { gap: 25px; }
+
+    .section { padding: 60px 7%; }
+    .section-heading { align-items: start; flex-direction: column; }
+
+    .carousel-stage { height: 555px; }
+    .product-card { width: min(285px, 78vw); }
+    .product-image { height: 185px; }
+    .orbit { width: 380px; height: 190px; }
+    .carousel-glow { width: 300px; }
+
+    .benefits { grid-template-columns: 1fr; }
+
+    .product-detail {
+        align-items: flex-start;
+        padding: 25px 6%;
     }
 
-    .logo {
-        font-size: 20px;
-    }
+    .detail-container { margin: auto 0; }
+    .detail-topbar { margin-bottom: 25px; }
 
-    .nav-links {
-        gap: 13px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .nav-links a:nth-child(2) {
-        display: none;
-    }
-
-    .nav-actions {
-        gap: 7px;
-    }
-
-    .cart-button {
-        padding: 9px 10px;
-        font-size: 10px;
-    }
-
-    .discord-button {
-        padding: 9px;
-        gap: 0;
-    }
-
-    .discord-button img {
-        width: 20px;
-        height: 20px;
-    }
-
-    .discord-button span {
-        display: none;
-    }
-
-    .hero {
-        padding: 80px 7%;
-        min-height: 550px;
-    }
-
-    .hero h1 {
-        letter-spacing: -3px;
-    }
-
-    .stats {
-        gap: 25px;
-    }
-
-    .section {
-        padding: 60px 7%;
-    }
-
-    .section-heading {
-        align-items: start;
-        flex-direction: column;
-    }
-
-    .carousel-stage {
-        height: 555px;
-    }
-
-    .product-card {
-        width: min(285px, 78vw);
-    }
-
-    .product-image {
-        height: 185px;
-    }
-
-    .product-info {
-        padding: 19px;
-    }
-
-    .orbit {
-        width: 380px;
-        height: 190px;
-    }
-
-    .carousel-glow {
-        width: 300px;
-    }
-
-    .benefits {
+    .detail-layout {
         grid-template-columns: 1fr;
+        gap: 28px;
     }
+
+    .main-preview { height: 300px; }
+    .preview-thumb { height: 75px; }
+
+    .detail-information h1 {
+        font-size: 38px;
+    }
+
+    .detail-description { min-height: 100px; }
 
     .footer {
         flex-direction: column;
@@ -803,6 +939,7 @@ button {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
     }
 }
 </style>
@@ -820,21 +957,17 @@ button {
     </nav>
 
     <div class="nav-actions">
-
         <button class="cart-button" onclick="showToast('Your cart has ' + cart.length + ' item(s).')">
             Cart (<span id="cartCount">0</span>)
         </button>
 
-        <a
-            href="https://discord.gg/xqMFu6vAwU"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="discord-button"
-        >
+        <a href="https://discord.gg/xqMFu6vAwU"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="discord-button">
             <img src="Discord.png" alt="Discord">
             <span>Join Discord</span>
         </a>
-
     </div>
 </header>
 
@@ -864,12 +997,10 @@ button {
                 <strong>PREMIUM</strong>
                 <span>Quality products</span>
             </div>
-
             <div class="stat">
                 <strong>DIGITAL</strong>
                 <span>Digital products</span>
             </div>
-
             <div class="stat">
                 <strong>XENON</strong>
                 <span>Made for creators</span>
@@ -900,22 +1031,15 @@ button {
 
         <div class="carousel-stage" id="carouselStage">
 
-            <!-- PRODUCT ONE -->
-
             <article class="product-card" data-category="vr">
-
                 <div class="product-image">
-                    <img
-                        src="Zenox_Logo.png"
-                        alt="Z.E.N.O.X Locomotion logo"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                    >
+                    <img src="Zenox_Logo.png" alt="Z.E.N.O.X Locomotion"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <div class="image-placeholder" style="display:none;">Z</div>
                 </div>
 
                 <div class="product-info">
                     <span class="product-category">VR Development</span>
-
                     <h3>Z.E.N.O.X Locomotion</h3>
 
                     <p>
@@ -926,31 +1050,22 @@ button {
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
-
-                        <button class="add-button"
-                            onclick="event.stopPropagation(); showToast('Z.E.N.O.X Locomotion is coming soon!')">
+                        <button class="add-button" onclick="openLocomotion(event)">
                             View Product ↗
                         </button>
                     </div>
                 </div>
             </article>
 
-            <!-- PRODUCT TWO -->
-
             <article class="product-card" data-category="software">
-
                 <div class="product-image">
-                    <img
-                        src="Zenox_Protection.png"
-                        alt="Z.E.N.O.X Game Protection logo"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                    >
+                    <img src="Zenox_Protection.png" alt="Z.E.N.O.X Game Protection"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <div class="image-placeholder" style="display:none;">Z</div>
                 </div>
 
                 <div class="product-info">
                     <span class="product-category">Game Protection</span>
-
                     <h3>Z.E.N.O.X Game Protection</h3>
 
                     <p>
@@ -960,31 +1075,22 @@ button {
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
-
-                        <button class="add-button"
-                            onclick="event.stopPropagation(); showToast('Z.E.N.O.X Game Protection is coming soon!')">
-                            View Product ↗
+                        <button class="add-button" onclick="showToast('This product page is coming soon!')">
+                            Coming Soon
                         </button>
                     </div>
                 </div>
             </article>
 
-            <!-- PRODUCT THREE -->
-
             <article class="product-card" data-category="assets">
-
                 <div class="product-image">
-                    <img
-                        src="ZenoxOptimization.png"
-                        alt="Z.E.N.O.X Optimization logo"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                    >
+                    <img src="ZenoxOptimization.png" alt="Z.E.N.O.X Optimization"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <div class="image-placeholder" style="display:none;">Z</div>
                 </div>
 
                 <div class="product-info">
                     <span class="product-category">Quest Optimization</span>
-
                     <h3>Z.E.N.O.X Optimization</h3>
 
                     <p>
@@ -994,10 +1100,8 @@ button {
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
-
-                        <button class="add-button"
-                            onclick="event.stopPropagation(); showToast('Z.E.N.O.X Optimization is coming soon!')">
-                            View Product ↗
+                        <button class="add-button" onclick="showToast('This product page is coming soon!')">
+                            Coming Soon
                         </button>
                     </div>
                 </div>
@@ -1006,18 +1110,16 @@ button {
         </div>
 
         <div class="carousel-controls">
-            <button class="carousel-arrow" id="previousProduct" aria-label="Previous product">←</button>
+            <button class="carousel-arrow" id="previousProduct">←</button>
             <span class="carousel-counter" id="carouselCounter">01 / 03</span>
-            <button class="carousel-arrow" id="nextProduct" aria-label="Next product">→</button>
+            <button class="carousel-arrow" id="nextProduct">→</button>
         </div>
 
         <p class="carousel-hint">Scroll or drag to rotate the collection</p>
     </div>
-
 </section>
 
 <section class="section" id="about">
-
     <div class="section-heading">
         <div>
             <h2>Why XenonShop?</h2>
@@ -1026,63 +1128,114 @@ button {
     </div>
 
     <div class="benefits">
-
         <div class="benefit">
-            <div class="benefit-icon">
-                <img src="Quality.png" alt="Quality First logo">
-            </div>
-
+            <div class="benefit-icon"><img src="Quality.png" alt="Quality"></div>
             <h3>Quality First</h3>
-
-            <p>
-                Products designed with attention to detail
-                and usability.
-            </p>
+            <p>Products designed with attention to detail and usability.</p>
         </div>
 
         <div class="benefit">
-            <div class="benefit-icon">
-                <img src="Unity.png" alt="Unity logo">
-            </div>
-
+            <div class="benefit-icon"><img src="Unity.png" alt="Unity"></div>
             <h3>Made for Creators</h3>
-
-            <p>
-                Tools and resources built around development
-                and creativity.
-            </p>
+            <p>Tools and resources built around development and creativity.</p>
         </div>
 
         <div class="benefit">
-            <div class="benefit-icon">
-                <img src="Improving.png" alt="Always Improving logo">
-            </div>
-
+            <div class="benefit-icon"><img src="Improving.png" alt="Improving"></div>
             <h3>Always Improving</h3>
-
-            <p>
-                New ideas and products as the XenonShop
-                collection grows.
-            </p>
+            <p>New ideas and products as the XenonShop collection grows.</p>
         </div>
-
     </div>
 </section>
 
 </main>
 
 <footer class="footer">
-
     <a href="#" class="logo">XENON<span>SHOP</span></a>
-
     <p>© 2026 XenonShop. All rights reserved.</p>
 
     <div class="footer-links">
         <a href="#products">Products</a>
         <a href="#about">About</a>
     </div>
-
 </footer>
+
+<!-- LOCOMOTION PRODUCT DETAIL -->
+
+<div class="product-detail" id="productDetail" aria-hidden="true">
+    <div class="detail-container">
+
+        <div class="detail-topbar">
+            <button class="back-button" onclick="closeProduct()">
+                <span>←</span> Back to shop
+            </button>
+
+            <div class="detail-brand">XENONSHOP</div>
+        </div>
+
+        <div class="detail-layout">
+
+            <div class="detail-gallery">
+
+                <div class="main-preview">
+                    <img id="mainPreview" src="LocoPreview1.png" alt="Locomotion preview">
+                    <div class="preview-label" id="previewLabel">PREVIEW 01 / 04</div>
+                </div>
+
+                <div class="preview-thumbnails">
+                    <button class="preview-thumb active" onclick="changePreview(0)">
+                        <img src="LocoPreview1.png" alt="Preview 1">
+                    </button>
+
+                    <button class="preview-thumb" onclick="changePreview(1)">
+                        <img src="LocoPreview2.png" alt="Preview 2">
+                    </button>
+
+                    <button class="preview-thumb" onclick="changePreview(2)">
+                        <img src="LocoPreview3.png" alt="Preview 3">
+                    </button>
+
+                    <button class="preview-thumb" onclick="changePreview(3)">
+                        <img src="LocoPreview4.png" alt="Preview 4">
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="detail-information">
+
+                <div class="detail-category">VR DEVELOPMENT / Z.E.N.O.X</div>
+
+                <h1>Z.E.N.O.X<br><span style="color:var(--green)">Locomotion.</span></h1>
+
+                <div class="detail-status">PRODUCT PREVIEW</div>
+
+                <div class="detail-description-heading">About this product</div>
+
+                <p class="detail-description">
+                    <span id="typedDescription"></span><span class="typing-cursor" id="typingCursor"></span>
+                </p>
+
+                <div class="detail-divider"></div>
+
+                <div class="detail-features">
+                    <div class="detail-feature"><span>✓</span> Physics-based VR locomotion</div>
+                    <div class="detail-feature"><span>✓</span> Designed for Gorilla Tag-style movement</div>
+                    <div class="detail-feature"><span>✓</span> Built for VR game developers</div>
+                </div>
+
+                <div class="detail-action">
+                    <button class="primary-button" onclick="showToast('Z.E.N.O.X Locomotion is coming soon!')">
+                        Coming Soon
+                    </button>
+
+                    <span class="detail-note">More information coming soon.</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1091,7 +1244,6 @@ let cart = [];
 
 function showToast(message) {
     const toast = document.getElementById("toast");
-
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -1102,16 +1254,107 @@ function showToast(message) {
     }, 2800);
 }
 
-/* 3D SPHERICAL PRODUCT CAROUSEL */
+/* PRODUCT DETAIL OPEN / CLOSE */
+
+const productDetail = document.getElementById("productDetail");
+
+const descriptionText =
+    "Z.E.N.O.X Locomotion is a Gorilla Tag-inspired physics locomotion kit designed for VR game development. Create smooth, responsive movement experiences using physics-based mechanics. Built to help developers create their own VR movement systems with greater control and customization. More information and features will be revealed soon.";
+
+let typingTimer = null;
+
+function openLocomotion(event) {
+    if (event) event.stopPropagation();
+
+    productDetail.classList.add("open");
+    productDetail.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    // Reset the typing animation each time the page opens.
+    clearInterval(typingTimer);
+
+    const output = document.getElementById("typedDescription");
+    const cursor = document.getElementById("typingCursor");
+
+    output.textContent = "";
+    cursor.style.display = "inline-block";
+
+    let character = 0;
+
+    setTimeout(() => {
+        typingTimer = setInterval(() => {
+            output.textContent += descriptionText.charAt(character);
+            character++;
+
+            if (character >= descriptionText.length) {
+                clearInterval(typingTimer);
+                cursor.style.display = "none";
+            }
+        }, 19);
+    }, 350);
+}
+
+function closeProduct() {
+    productDetail.classList.remove("open");
+    productDetail.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    clearInterval(typingTimer);
+}
+
+productDetail.addEventListener("click", event => {
+    if (event.target === productDetail) {
+        closeProduct();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && productDetail.classList.contains("open")) {
+        closeProduct();
+    }
+});
+
+/* PREVIEW IMAGE GALLERY */
+
+const previewImages = [
+    "LocoPreview1.png",
+    "LocoPreview2.png",
+    "LocoPreview3.png",
+    "LocoPreview4.png"
+];
+
+let currentPreview = 0;
+
+function changePreview(index) {
+    if (index < 0 || index >= previewImages.length) return;
+
+    currentPreview = index;
+
+    const mainImage = document.getElementById("mainPreview");
+    const label = document.getElementById("previewLabel");
+    const thumbnails = document.querySelectorAll(".preview-thumb");
+
+    mainImage.classList.add("changing");
+
+    setTimeout(() => {
+        mainImage.src = previewImages[index];
+        label.textContent = `PREVIEW 0${index + 1} / 04`;
+        mainImage.classList.remove("changing");
+    }, 180);
+
+    thumbnails.forEach((thumbnail, thumbnailIndex) => {
+        thumbnail.classList.toggle("active", thumbnailIndex === index);
+    });
+}
+
+/* CAROUSEL */
 
 const stage = document.getElementById("carouselStage");
 const counter = document.getElementById("carouselCounter");
 const previousButton = document.getElementById("previousProduct");
 const nextButton = document.getElementById("nextProduct");
 
-const allCards = Array.from(
-    document.querySelectorAll(".product-card")
-);
+const allCards = Array.from(document.querySelectorAll(".product-card"));
 
 let visibleCards = [...allCards];
 let activeIndex = 0;
@@ -1148,16 +1391,8 @@ function updateCarousel() {
         const x = Math.sin(radians) * radius;
         const z = (Math.cos(radians) - 1) * 240;
 
-        const scale = Math.max(
-            0.66,
-            1 - Math.abs(offset) * 0.13
-        );
-
-        const opacity = Math.max(
-            0.25,
-            1 - Math.abs(offset) * 0.32
-        );
-
+        const scale = Math.max(0.66, 1 - Math.abs(offset) * 0.13);
+        const opacity = Math.max(0.25, 1 - Math.abs(offset) * 0.32);
         const rotate = -angle * 0.48;
 
         card.style.transform = `
@@ -1170,47 +1405,28 @@ function updateCarousel() {
         card.style.opacity = opacity;
         card.style.filter = `brightness(${Math.max(0.48, 1 - Math.abs(offset) * 0.22)})`;
         card.style.zIndex = String(100 - Math.abs(offset));
-
         card.classList.toggle("is-active", offset === 0);
-
         card.style.pointerEvents = Math.abs(offset) <= 1 ? "auto" : "none";
     });
 
-    const displayIndex = String(activeIndex + 1).padStart(2, "0");
-    const displayTotal = String(total).padStart(2, "0");
-
-    counter.textContent = `${displayIndex} / ${displayTotal}`;
+    counter.textContent =
+        `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 }
 
 function nextProduct() {
     if (visibleCards.length < 2) return;
-
     activeIndex = (activeIndex + 1) % visibleCards.length;
     updateCarousel();
 }
 
 function previousProduct() {
     if (visibleCards.length < 2) return;
-
     activeIndex = (activeIndex - 1 + visibleCards.length) % visibleCards.length;
     updateCarousel();
 }
 
 nextButton.addEventListener("click", nextProduct);
 previousButton.addEventListener("click", previousProduct);
-
-// Click a product to bring it to the center.
-
-allCards.forEach(card => {
-    card.addEventListener("click", () => {
-        const index = visibleCards.indexOf(card);
-
-        if (index !== -1) {
-            activeIndex = index;
-            updateCarousel();
-        }
-    });
-});
 
 // Mouse wheel rotation.
 
@@ -1229,19 +1445,13 @@ stage.addEventListener("wheel", event => {
         previousProduct();
     }
 
-    setTimeout(() => {
-        wheelLocked = false;
-    }, 650);
-
+    setTimeout(() => wheelLocked = false, 650);
 }, { passive: false });
 
-// Touch and mouse dragging.
+// Drag navigation.
 
 stage.addEventListener("pointerdown", event => {
-    dragStart = {
-        x: event.clientX,
-        y: event.clientY
-    };
+    dragStart = { x: event.clientX };
 });
 
 stage.addEventListener("pointerup", event => {
@@ -1250,11 +1460,7 @@ stage.addEventListener("pointerup", event => {
     const difference = event.clientX - dragStart.x;
 
     if (Math.abs(difference) > 45) {
-        if (difference < 0) {
-            nextProduct();
-        } else {
-            previousProduct();
-        }
+        difference < 0 ? nextProduct() : previousProduct();
     }
 
     dragStart = null;
@@ -1267,33 +1473,25 @@ stage.addEventListener("pointercancel", () => {
 // Keyboard navigation.
 
 document.addEventListener("keydown", event => {
+    if (productDetail.classList.contains("open")) return;
+
     if (event.key === "ArrowRight") nextProduct();
     if (event.key === "ArrowLeft") previousProduct();
 });
 
-// Update when screen size changes.
-
-window.addEventListener("resize", updateCarousel);
-
-/* PRODUCT FILTERING */
+// Product filters.
 
 const filterButtons = document.querySelectorAll(".filter");
 
 filterButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
-        filterButtons.forEach(item => {
-            item.classList.remove("active");
-        });
-
+        filterButtons.forEach(item => item.classList.remove("active"));
         button.classList.add("active");
 
         const selected = button.dataset.filter;
 
         visibleCards = allCards.filter(card => {
-            return selected === "all" ||
-                   card.dataset.category === selected;
+            return selected === "all" || card.dataset.category === selected;
         });
 
         allCards.forEach(card => {
@@ -1302,12 +1500,10 @@ filterButtons.forEach(button => {
 
         activeIndex = 0;
         updateCarousel();
-
     });
-
 });
 
-// Initial setup.
+window.addEventListener("resize", updateCarousel);
 
 updateCarousel();
 </script>
