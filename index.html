@@ -313,8 +313,6 @@ button {
     user-select: none;
 }
 
-/* Decorative spherical orbit */
-
 .orbit {
     position: absolute;
     width: 690px;
@@ -356,7 +354,7 @@ button {
     pointer-events: none;
 }
 
-/* Product cards */
+/* PRODUCT CARDS */
 
 .product-card {
     position: absolute;
@@ -899,24 +897,29 @@ button {
             <article class="product-card" data-category="assets">
 
                 <div class="product-image">
-                    <div class="image-placeholder">+</div>
+                    <img
+                        src="ZenoxOptimization.png"
+                        alt="Z.E.N.O.X Optimization logo"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="image-placeholder" style="display:none;">Z</div>
                 </div>
 
                 <div class="product-info">
-                    <span class="product-category">Assets</span>
+                    <span class="product-category">Quest Optimization</span>
 
-                    <h3>Creator Essentials</h3>
+                    <h3>Z.E.N.O.X Optimization</h3>
 
                     <p>
-                        Digital resources and assets to help bring
-                        your next creative project to life.
+                        Very advanced optimization designed for all Quest
+                        headsets, brought to you by Z.E.N.O.X.
                     </p>
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
 
                         <button class="add-button"
-                            onclick="event.stopPropagation(); showToast('Creator Essentials is coming soon!')">
+                            onclick="event.stopPropagation(); showToast('Z.E.N.O.X Optimization is coming soon!')">
                             View Product ↗
                         </button>
                     </div>
@@ -1059,7 +1062,6 @@ function updateCarousel() {
     visibleCards.forEach((card, index) => {
         let offset = index - activeIndex;
 
-        // Always use the shortest direction around the sphere.
         if (offset > total / 2) offset -= total;
         if (offset < -total / 2) offset += total;
 
@@ -1217,7 +1219,6 @@ filterButtons.forEach(button => {
                    card.dataset.category === selected;
         });
 
-        // Hide cards that aren't in the selected category.
         allCards.forEach(card => {
             card.style.display = visibleCards.includes(card) ? "block" : "none";
         });
