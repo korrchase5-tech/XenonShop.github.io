@@ -122,6 +122,8 @@ button {
 
 .hero-content {
     max-width: 720px;
+    position: relative;
+    z-index: 2;
 }
 
 .eyebrow {
@@ -240,7 +242,7 @@ button {
     display: block;
 }
 
-/* PRODUCTS */
+/* SHOP SECTION */
 
 .section {
     padding: 75px 10%;
@@ -291,36 +293,123 @@ button {
     border-color: var(--green);
 }
 
-.products {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+/* 3D SPHERICAL CAROUSEL */
+
+.carousel-area {
+    position: relative;
+    width: 100%;
+    perspective: 1500px;
+    perspective-origin: 50% 45%;
+    margin-top: 15px;
 }
+
+.carousel-stage {
+    position: relative;
+    height: 570px;
+    width: 100%;
+    transform-style: preserve-3d;
+    overflow: visible;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+/* Decorative spherical orbit */
+
+.orbit {
+    position: absolute;
+    width: 690px;
+    height: 260px;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%) rotateX(68deg);
+    border: 1px solid rgba(66,255,145,.17);
+    border-radius: 50%;
+    box-shadow:
+        0 0 30px rgba(66,255,145,.05),
+        inset 0 0 30px rgba(66,255,145,.04);
+    pointer-events: none;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: 25px -55px;
+    border: 1px solid rgba(66,255,145,.08);
+    border-radius: 50%;
+}
+
+.orbit::after {
+    inset: -35px 70px;
+    transform: rotateY(65deg);
+}
+
+.carousel-glow {
+    position: absolute;
+    width: 480px;
+    height: 240px;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    background: rgba(30,255,120,.11);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+/* Product cards */
 
 .product-card {
-    background: linear-gradient(145deg, #121a15, #0c100d);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    position: absolute;
+    width: 340px;
+    left: 50%;
+    top: 48%;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 19px;
     overflow: hidden;
-    transition: .3s;
+    background: linear-gradient(145deg, #17231b, #0a100c 75%);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.05);
+    transition:
+        transform .75s cubic-bezier(.2,.8,.2,1),
+        opacity .65s ease,
+        filter .65s ease,
+        border-color .4s,
+        box-shadow .5s;
+    cursor: pointer;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
-.product-card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(66,255,145,.4);
-    box-shadow: 0 18px 55px rgba(0,0,0,.3);
+.product-card.is-active {
+    border-color: rgba(66,255,145,.55);
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.65),
+        0 0 45px rgba(66,255,145,.12),
+        inset 0 1px 0 rgba(255,255,255,.08);
 }
 
 .product-image {
-    height: 210px;
+    height: 220px;
     display: flex;
     align-items: center;
     justify-content: center;
     background:
-        radial-gradient(circle at center, rgba(66,255,145,.12), transparent 65%),
-        #0b100d;
-    border-bottom: 1px solid var(--border);
+        radial-gradient(circle at center, rgba(66,255,145,.17), transparent 65%),
+        linear-gradient(145deg, #111b14, #090e0b);
+    border-bottom: 1px solid rgba(255,255,255,.07);
     overflow: hidden;
+    position: relative;
+}
+
+.product-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.06), transparent 45%);
+    pointer-events: none;
 }
 
 .product-image img {
@@ -328,18 +417,19 @@ button {
     height: 100%;
     object-fit: contain;
     padding: 22px;
-    transition: .3s;
+    transition: transform .5s;
+    pointer-events: none;
 }
 
-.product-card:hover .product-image img {
-    transform: scale(1.05);
+.product-card.is-active .product-image img {
+    transform: scale(1.08);
 }
 
 .image-placeholder {
-    font-size: 55px;
+    font-size: 65px;
     font-weight: 900;
     color: var(--green);
-    text-shadow: 0 0 35px rgba(66,255,145,.3);
+    text-shadow: 0 0 35px rgba(66,255,145,.4);
 }
 
 .product-info {
@@ -376,7 +466,7 @@ button {
 }
 
 .price {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 900;
 }
 
@@ -389,11 +479,59 @@ button {
     font-size: 11px;
     font-weight: 800;
     transition: .2s;
+    white-space: nowrap;
 }
 
 .add-button:hover {
     background: var(--green);
     color: #04150b;
+}
+
+/* CAROUSEL CONTROLS */
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: -2px;
+    position: relative;
+    z-index: 10;
+}
+
+.carousel-arrow {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    color: var(--green);
+    background: rgba(66,255,145,.07);
+    border: 1px solid rgba(66,255,145,.25);
+    font-size: 19px;
+    transition: .25s;
+}
+
+.carousel-arrow:hover {
+    background: var(--green);
+    color: #06150b;
+    transform: scale(1.1);
+}
+
+.carousel-counter {
+    color: #89968e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    min-width: 55px;
+    text-align: center;
+}
+
+.carousel-hint {
+    color: #718078;
+    font-size: 10px;
+    text-align: center;
+    margin-top: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 /* ABOUT */
@@ -497,12 +635,24 @@ button {
 /* RESPONSIVE */
 
 @media(max-width: 850px) {
-    .products {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-    }
-
     .hero-glow {
         right: -200px;
+    }
+
+    .carousel-stage {
+        height: 550px;
+    }
+
+    .product-card {
+        width: 310px;
+    }
+
+    .orbit {
+        width: 550px;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -546,22 +696,52 @@ button {
         padding: 60px 7%;
     }
 
-    .products {
-        grid-template-columns: 1fr;
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .carousel-stage {
+        height: 555px;
+    }
+
+    .product-card {
+        width: min(285px, 78vw);
+    }
+
+    .product-image {
+        height: 185px;
+    }
+
+    .product-info {
+        padding: 19px;
+    }
+
+    .orbit {
+        width: 380px;
+        height: 190px;
+    }
+
+    .carousel-glow {
+        width: 300px;
     }
 
     .benefits {
         grid-template-columns: 1fr;
     }
 
-    .section-heading {
-        align-items: start;
-        flex-direction: column;
-    }
-
     .footer {
         flex-direction: column;
         text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -639,109 +819,121 @@ button {
         <button class="filter" data-filter="assets">Assets</button>
     </div>
 
-    <div class="products">
+    <div class="carousel-area">
+        <div class="carousel-glow"></div>
+        <div class="orbit"></div>
 
-        <!-- PRODUCT ONE: Z.E.N.O.X LOCOMOTION -->
+        <div class="carousel-stage" id="carouselStage">
 
-        <article class="product-card" data-category="vr">
+            <!-- PRODUCT ONE -->
 
-            <div class="product-image">
-                <img
-                    src="Zenox_Logo.png"
-                    alt="Z.E.N.O.X Locomotion logo"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                >
+            <article class="product-card" data-category="vr">
 
-                <div class="image-placeholder" style="display:none;">Z</div>
-            </div>
-
-            <div class="product-info">
-                <span class="product-category">VR Development</span>
-
-                <h3>Z.E.N.O.X Locomotion</h3>
-
-                <p>
-                    A Gorilla Tag-inspired physics locomotion kit
-                    designed for VR game development. Build movement
-                    experiences with physics-based locomotion.
-                </p>
-
-                <div class="product-bottom">
-                    <span class="price">Coming Soon</span>
-
-                    <button class="add-button"
-                        onclick="showToast('Z.E.N.O.X Locomotion is coming soon!')">
-                        View Product ↗
-                    </button>
+                <div class="product-image">
+                    <img
+                        src="Zenox_Logo.png"
+                        alt="Z.E.N.O.X Locomotion logo"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="image-placeholder" style="display:none;">Z</div>
                 </div>
-            </div>
-        </article>
 
-        <!-- PRODUCT TWO: Z.E.N.O.X GAME PROTECTION -->
+                <div class="product-info">
+                    <span class="product-category">VR Development</span>
 
-        <article class="product-card" data-category="software">
+                    <h3>Z.E.N.O.X Locomotion</h3>
 
-            <div class="product-image">
-                <img
-                    src="Zenox_Protection.png"
-                    alt="Z.E.N.O.X Game Protection logo"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                >
+                    <p>
+                        A Gorilla Tag-inspired physics locomotion kit
+                        designed for VR game development. Build movement
+                        experiences with physics-based locomotion.
+                    </p>
 
-                <div class="image-placeholder" style="display:none;">Z</div>
-            </div>
+                    <div class="product-bottom">
+                        <span class="price">Coming Soon</span>
 
-            <div class="product-info">
-                <span class="product-category">Game Protection</span>
-
-                <h3>Z.E.N.O.X Game Protection</h3>
-
-                <p>
-                    Protection against players attempting to modify
-                    game files or cheat.
-                </p>
-
-                <div class="product-bottom">
-                    <span class="price">Coming Soon</span>
-
-                    <button class="add-button"
-                        onclick="showToast('Z.E.N.O.X Game Protection is coming soon!')">
-                        View Product ↗
-                    </button>
+                        <button class="add-button"
+                            onclick="event.stopPropagation(); showToast('Z.E.N.O.X Locomotion is coming soon!')">
+                            View Product ↗
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </article>
+            </article>
 
-        <!-- PRODUCT THREE: CREATOR ESSENTIALS -->
+            <!-- PRODUCT TWO -->
 
-        <article class="product-card" data-category="assets">
+            <article class="product-card" data-category="software">
 
-            <div class="product-image">
-                <div class="image-placeholder">+</div>
-            </div>
-
-            <div class="product-info">
-                <span class="product-category">Assets</span>
-
-                <h3>Creator Essentials</h3>
-
-                <p>
-                    Digital resources and assets to help bring
-                    your next creative project to life.
-                </p>
-
-                <div class="product-bottom">
-                    <span class="price">Coming Soon</span>
-
-                    <button class="add-button"
-                        onclick="showToast('Creator Essentials is coming soon!')">
-                        View Product ↗
-                    </button>
+                <div class="product-image">
+                    <img
+                        src="Zenox_Protection.png"
+                        alt="Z.E.N.O.X Game Protection logo"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="image-placeholder" style="display:none;">Z</div>
                 </div>
-            </div>
-        </article>
 
+                <div class="product-info">
+                    <span class="product-category">Game Protection</span>
+
+                    <h3>Z.E.N.O.X Game Protection</h3>
+
+                    <p>
+                        Protection against players attempting to modify
+                        game files or cheat.
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">Coming Soon</span>
+
+                        <button class="add-button"
+                            onclick="event.stopPropagation(); showToast('Z.E.N.O.X Game Protection is coming soon!')">
+                            View Product ↗
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT THREE -->
+
+            <article class="product-card" data-category="assets">
+
+                <div class="product-image">
+                    <div class="image-placeholder">+</div>
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">Assets</span>
+
+                    <h3>Creator Essentials</h3>
+
+                    <p>
+                        Digital resources and assets to help bring
+                        your next creative project to life.
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">Coming Soon</span>
+
+                        <button class="add-button"
+                            onclick="event.stopPropagation(); showToast('Creator Essentials is coming soon!')">
+                            View Product ↗
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="carousel-controls">
+            <button class="carousel-arrow" id="previousProduct" aria-label="Previous product">←</button>
+            <span class="carousel-counter" id="carouselCounter">01 / 03</span>
+            <button class="carousel-arrow" id="nextProduct" aria-label="Next product">→</button>
+        </div>
+
+        <p class="carousel-hint">Scroll or drag to rotate the collection</p>
     </div>
+
 </section>
 
 <section class="section" id="about">
@@ -754,8 +946,6 @@ button {
     </div>
 
     <div class="benefits">
-
-        <!-- QUALITY FIRST -->
 
         <div class="benefit">
             <div class="benefit-icon">
@@ -770,8 +960,6 @@ button {
             </p>
         </div>
 
-        <!-- MADE FOR CREATORS -->
-
         <div class="benefit">
             <div class="benefit-icon">
                 <img src="Unity.png" alt="Unity logo">
@@ -784,8 +972,6 @@ button {
                 and creativity.
             </p>
         </div>
-
-        <!-- ALWAYS IMPROVING -->
 
         <div class="benefit">
             <div class="benefit-icon">
@@ -836,10 +1022,183 @@ function showToast(message) {
     }, 2800);
 }
 
-// PRODUCT FILTERING
+/* 3D SPHERICAL PRODUCT CAROUSEL */
+
+const stage = document.getElementById("carouselStage");
+const counter = document.getElementById("carouselCounter");
+const previousButton = document.getElementById("previousProduct");
+const nextButton = document.getElementById("nextProduct");
+
+const allCards = Array.from(
+    document.querySelectorAll(".product-card")
+);
+
+let visibleCards = [...allCards];
+let activeIndex = 0;
+let wheelLocked = false;
+let dragStart = null;
+
+function getRadius() {
+    if (window.innerWidth <= 600) return 220;
+    if (window.innerWidth <= 850) return 280;
+    return 380;
+}
+
+function updateCarousel() {
+    const total = visibleCards.length;
+
+    if (!total) {
+        counter.textContent = "00 / 00";
+        return;
+    }
+
+    activeIndex = ((activeIndex % total) + total) % total;
+
+    const radius = getRadius();
+
+    visibleCards.forEach((card, index) => {
+        let offset = index - activeIndex;
+
+        // Always use the shortest direction around the sphere.
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        const angle = offset * 48;
+        const radians = angle * Math.PI / 180;
+
+        const x = Math.sin(radians) * radius;
+        const z = (Math.cos(radians) - 1) * 240;
+
+        const scale = Math.max(
+            0.66,
+            1 - Math.abs(offset) * 0.13
+        );
+
+        const opacity = Math.max(
+            0.25,
+            1 - Math.abs(offset) * 0.32
+        );
+
+        const rotate = -angle * 0.48;
+
+        card.style.transform = `
+            translate(-50%, -50%)
+            translate3d(${x}px, 0px, ${z}px)
+            rotateY(${rotate}deg)
+            scale(${scale})
+        `;
+
+        card.style.opacity = opacity;
+        card.style.filter = `brightness(${Math.max(0.48, 1 - Math.abs(offset) * 0.22)})`;
+        card.style.zIndex = String(100 - Math.abs(offset));
+
+        card.classList.toggle("is-active", offset === 0);
+
+        card.style.pointerEvents = Math.abs(offset) <= 1 ? "auto" : "none";
+    });
+
+    const displayIndex = String(activeIndex + 1).padStart(2, "0");
+    const displayTotal = String(total).padStart(2, "0");
+
+    counter.textContent = `${displayIndex} / ${displayTotal}`;
+}
+
+function nextProduct() {
+    if (visibleCards.length < 2) return;
+
+    activeIndex = (activeIndex + 1) % visibleCards.length;
+    updateCarousel();
+}
+
+function previousProduct() {
+    if (visibleCards.length < 2) return;
+
+    activeIndex = (activeIndex - 1 + visibleCards.length) % visibleCards.length;
+    updateCarousel();
+}
+
+nextButton.addEventListener("click", nextProduct);
+previousButton.addEventListener("click", previousProduct);
+
+// Click a product to bring it to the center.
+
+allCards.forEach(card => {
+    card.addEventListener("click", () => {
+        const index = visibleCards.indexOf(card);
+
+        if (index !== -1) {
+            activeIndex = index;
+            updateCarousel();
+        }
+    });
+});
+
+// Mouse wheel rotation.
+
+stage.addEventListener("wheel", event => {
+    if (visibleCards.length < 2) return;
+
+    event.preventDefault();
+
+    if (wheelLocked) return;
+
+    wheelLocked = true;
+
+    if (event.deltaY > 0 || event.deltaX > 0) {
+        nextProduct();
+    } else {
+        previousProduct();
+    }
+
+    setTimeout(() => {
+        wheelLocked = false;
+    }, 650);
+
+}, { passive: false });
+
+// Touch and mouse dragging.
+
+stage.addEventListener("pointerdown", event => {
+    dragStart = {
+        x: event.clientX,
+        y: event.clientY
+    };
+});
+
+stage.addEventListener("pointerup", event => {
+    if (!dragStart) return;
+
+    const difference = event.clientX - dragStart.x;
+
+    if (Math.abs(difference) > 45) {
+        if (difference < 0) {
+            nextProduct();
+        } else {
+            previousProduct();
+        }
+    }
+
+    dragStart = null;
+});
+
+stage.addEventListener("pointercancel", () => {
+    dragStart = null;
+});
+
+// Keyboard navigation.
+
+document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") nextProduct();
+    if (event.key === "ArrowLeft") previousProduct();
+});
+
+// Update when screen size changes.
+
+window.addEventListener("resize", updateCarousel);
+
+/* PRODUCT FILTERING */
 
 const filterButtons = document.querySelectorAll(".filter");
-const productCards = document.querySelectorAll(".product-card");
 
 filterButtons.forEach(button => {
 
@@ -853,19 +1212,26 @@ filterButtons.forEach(button => {
 
         const selected = button.dataset.filter;
 
-        productCards.forEach(card => {
-
-            const matches =
-                selected === "all" ||
-                card.dataset.category === selected;
-
-            card.style.display = matches ? "block" : "none";
-
+        visibleCards = allCards.filter(card => {
+            return selected === "all" ||
+                   card.dataset.category === selected;
         });
+
+        // Hide cards that aren't in the selected category.
+        allCards.forEach(card => {
+            card.style.display = visibleCards.includes(card) ? "block" : "none";
+        });
+
+        activeIndex = 0;
+        updateCarousel();
 
     });
 
 });
+
+// Initial setup.
+
+updateCarousel();
 </script>
 
 </body>
