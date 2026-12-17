@@ -1,14 +1,6 @@
-# H1
-## H2
-### H3
-#### H4
-##### H5
-###### H6
-
-Alternatively, for H1 and H2, an underline-ish style:
-
-Alt-H1
-======
-
-Alt-H2
-------
+# Welcome to Z.E.N.O.X Locomotion!
+## This features many physics based features such as...
+### Animal Company inspired grabbable features and swimming along with mining. 
+#### YES THIS IS A PAID LOCOMOTION
+##### Join the discord below ▼
+###### https://discord.gg/xqMFu6vAwU
