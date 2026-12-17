@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XenonShop | Premium Digital Products</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,23 +13,17 @@
 :root {
     --green: #42ff91;
     --bg: #070a08;
-    --panel: #101612;
     --muted: #89968e;
     --border: rgba(255,255,255,.08);
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
 body {
     background: var(--bg);
     color: #f4fff7;
-    font-family: 'Inter', sans-serif;
+    font-family: Inter, sans-serif;
     overflow-x: hidden;
 }
 
@@ -140,11 +133,7 @@ button { font: inherit; cursor: pointer; }
     overflow: hidden;
 }
 
-.hero-content {
-    max-width: 720px;
-    position: relative;
-    z-index: 2;
-}
+.hero-content { max-width: 720px; position: relative; z-index: 2; }
 
 .eyebrow {
     display: inline-flex;
@@ -192,15 +181,9 @@ button { font: inherit; cursor: pointer; }
     font-size: 15px;
 }
 
-.hero-actions {
-    display: flex;
-    gap: 14px;
-    margin-top: 34px;
-    flex-wrap: wrap;
-}
+.hero-actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
 
-.primary-button,
-.secondary-button {
+.primary-button, .secondary-button {
     padding: 15px 23px;
     border-radius: 9px;
     font-size: 13px;
@@ -215,10 +198,7 @@ button { font: inherit; cursor: pointer; }
     box-shadow: 0 8px 35px rgba(39,255,130,.16);
 }
 
-.primary-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(39,255,130,.3);
-}
+.primary-button:hover { transform: translateY(-3px); }
 
 .secondary-button {
     color: white;
@@ -226,10 +206,7 @@ button { font: inherit; cursor: pointer; }
     background: rgba(255,255,255,.035);
 }
 
-.secondary-button:hover {
-    border-color: rgba(66,255,145,.5);
-    color: var(--green);
-}
+.secondary-button:hover { border-color: rgba(66,255,145,.5); color: var(--green); }
 
 .hero-glow {
     position: absolute;
@@ -240,27 +217,11 @@ button { font: inherit; cursor: pointer; }
     border-radius: 50%;
     background: rgba(30,255,120,.07);
     filter: blur(100px);
-    pointer-events: none;
 }
 
-.stats {
-    display: flex;
-    gap: 55px;
-    margin-top: 55px;
-}
-
-.stat strong {
-    display: block;
-    font-size: 22px;
-    color: white;
-}
-
-.stat span {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 5px;
-    display: block;
-}
+.stats { display: flex; gap: 55px; margin-top: 55px; }
+.stat strong { display: block; font-size: 22px; }
+.stat span { font-size: 11px; color: var(--muted); margin-top: 5px; display: block; }
 
 /* PRODUCTS */
 
@@ -274,24 +235,10 @@ button { font: inherit; cursor: pointer; }
     gap: 20px;
 }
 
-.section-heading h2 {
-    font-size: 34px;
-    letter-spacing: -1.5px;
-    font-weight: 900;
-}
+.section-heading h2 { font-size: 34px; letter-spacing: -1.5px; font-weight: 900; }
+.section-heading p { color: var(--muted); font-size: 13px; margin-top: 9px; }
 
-.section-heading p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 9px;
-}
-
-.filters {
-    display: flex;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin-bottom: 27px;
-}
+.filters { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 27px; }
 
 .filter {
     border: 1px solid var(--border);
@@ -304,8 +251,7 @@ button { font: inherit; cursor: pointer; }
     transition: .2s;
 }
 
-.filter:hover,
-.filter.active {
+.filter:hover, .filter.active {
     color: #06150b;
     background: var(--green);
     border-color: var(--green);
@@ -313,12 +259,7 @@ button { font: inherit; cursor: pointer; }
 
 /* CAROUSEL */
 
-.carousel-area {
-    position: relative;
-    width: 100%;
-    perspective: 1500px;
-    margin-top: 15px;
-}
+.carousel-area { position: relative; width: 100%; perspective: 1500px; margin-top: 15px; }
 
 .carousel-stage {
     position: relative;
@@ -342,8 +283,7 @@ button { font: inherit; cursor: pointer; }
     pointer-events: none;
 }
 
-.orbit::before,
-.orbit::after {
+.orbit::before, .orbit::after {
     content: "";
     position: absolute;
     inset: 25px -55px;
@@ -376,10 +316,7 @@ button { font: inherit; cursor: pointer; }
     overflow: hidden;
     background: linear-gradient(145deg, #17231b, #0a100c 75%);
     box-shadow: 0 30px 80px rgba(0,0,0,.55);
-    transition:
-        transform .75s cubic-bezier(.2,.8,.2,1),
-        opacity .65s ease,
-        filter .65s ease;
+    transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .65s ease, filter .65s ease;
     cursor: pointer;
     will-change: transform;
     backface-visibility: hidden;
@@ -395,62 +332,22 @@ button { font: inherit; cursor: pointer; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-        radial-gradient(circle at center, rgba(66,255,145,.17), transparent 65%),
-        linear-gradient(145deg, #111b14, #090e0b);
+    background: radial-gradient(circle at center, rgba(66,255,145,.17), transparent 65%), linear-gradient(145deg, #111b14, #090e0b);
     border-bottom: 1px solid rgba(255,255,255,.07);
     overflow: hidden;
 }
 
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 22px;
-    transition: transform .5s;
-    pointer-events: none;
-}
+.product-image img { width: 100%; height: 100%; object-fit: contain; padding: 22px; transition: transform .5s; pointer-events: none; }
+.product-card.is-active .product-image img { transform: scale(1.08); }
 
-.product-card.is-active .product-image img {
-    transform: scale(1.08);
-}
-
-.image-placeholder {
-    font-size: 65px;
-    font-weight: 900;
-    color: var(--green);
-}
+.image-placeholder { font-size: 65px; font-weight: 900; color: var(--green); }
 
 .product-info { padding: 23px; }
+.product-category { color: var(--green); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; }
+.product-info h3 { font-size: 19px; margin: 12px 0 9px; }
+.product-info p { color: #89968e; font-size: 12px; line-height: 1.75; min-height: 63px; }
 
-.product-category {
-    color: var(--green);
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.4px;
-}
-
-.product-info h3 {
-    font-size: 19px;
-    margin: 12px 0 9px;
-}
-
-.product-info p {
-    color: #89968e;
-    font-size: 12px;
-    line-height: 1.75;
-    min-height: 63px;
-}
-
-.product-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 22px;
-    gap: 10px;
-}
-
+.product-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; gap: 10px; }
 .price { font-size: 15px; font-weight: 900; }
 
 .add-button {
@@ -464,10 +361,7 @@ button { font: inherit; cursor: pointer; }
     transition: .2s;
 }
 
-.add-button:hover {
-    background: var(--green);
-    color: #04150b;
-}
+.add-button:hover { background: var(--green); color: #04150b; }
 
 .carousel-controls {
     display: flex;
@@ -490,28 +384,11 @@ button { font: inherit; cursor: pointer; }
     transition: .25s;
 }
 
-.carousel-arrow:hover {
-    background: var(--green);
-    color: #06150b;
-}
+.carousel-arrow:hover { background: var(--green); color: #06150b; }
+.carousel-counter { color: #89968e; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+.carousel-hint { color: #718078; font-size: 10px; text-align: center; margin-top: 16px; letter-spacing: 1px; text-transform: uppercase; }
 
-.carousel-counter {
-    color: #89968e;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.carousel-hint {
-    color: #718078;
-    font-size: 10px;
-    text-align: center;
-    margin-top: 16px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* PRODUCT DETAIL SCREEN */
+/* PRODUCT DETAIL */
 
 .product-detail {
     position: fixed;
@@ -524,43 +401,25 @@ button { font: inherit; cursor: pointer; }
     align-items: center;
     padding: 45px 6%;
     overflow-y: auto;
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
-    transition:
-        opacity .45s ease,
-        visibility .45s ease;
+    transition: opacity .45s ease, visibility .45s ease;
 }
 
-.product-detail.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
+.product-detail.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
 .detail-container {
     width: 100%;
     max-width: 1250px;
     transform: scale(.88) translateY(35px);
     opacity: 0;
-    transition:
-        transform .65s cubic-bezier(.16,1,.3,1),
-        opacity .45s ease;
+    transition: transform .65s cubic-bezier(.16,1,.3,1), opacity .45s ease;
 }
 
-.product-detail.open .detail-container {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-}
+.product-detail.open .detail-container { transform: scale(1) translateY(0); opacity: 1; }
 
-.detail-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 35px;
-}
+.detail-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 35px; }
 
 .back-button {
     display: flex;
@@ -571,17 +430,10 @@ button { font: inherit; cursor: pointer; }
     border: none;
     font-size: 13px;
     font-weight: 700;
-    transition: .2s;
 }
 
 .back-button:hover { color: var(--green); }
-
-.detail-brand {
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--green);
-}
+.detail-brand { font-size: 12px; font-weight: 900; letter-spacing: 2px; color: var(--green); }
 
 .detail-layout {
     display: grid;
@@ -597,9 +449,7 @@ button { font: inherit; cursor: pointer; }
     height: 440px;
     border-radius: 18px;
     border: 1px solid rgba(66,255,145,.18);
-    background:
-        radial-gradient(circle at center, rgba(66,255,145,.12), transparent 65%),
-        linear-gradient(145deg, #131d16, #090e0b);
+    background: radial-gradient(circle at center, rgba(66,255,145,.12), transparent 65%), linear-gradient(145deg, #131d16, #090e0b);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -615,10 +465,7 @@ button { font: inherit; cursor: pointer; }
     transition: opacity .25s ease, transform .35s ease;
 }
 
-.main-preview img.changing {
-    opacity: 0;
-    transform: scale(.96);
-}
+.main-preview img.changing { opacity: 0; transform: scale(.96); }
 
 .preview-label {
     position: absolute;
@@ -635,12 +482,7 @@ button { font: inherit; cursor: pointer; }
     pointer-events: none;
 }
 
-.preview-thumbnails {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 14px;
-}
+.preview-thumbnails { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
 
 .preview-thumb {
     height: 95px;
@@ -652,31 +494,60 @@ button { font: inherit; cursor: pointer; }
     transition: .25s;
 }
 
-.preview-thumb img {
+.preview-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.preview-thumb:hover, .preview-thumb.active { border-color: var(--green); background: rgba(66,255,145,.09); transform: translateY(-3px); }
+
+/* DETAIL TABS */
+
+.detail-information { padding: 15px 0; min-width: 0; }
+
+.detail-tabs {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    margin-bottom: 25px;
+}
+
+.detail-tab {
+    position: relative;
+    padding: 0 0 14px;
+    background: transparent;
+    border: none;
+    color: #7f8c83;
+    font-size: 12px;
+    font-weight: 800;
+    transition: color .2s;
+}
+
+.detail-tab:hover { color: white; }
+
+.detail-tab.active { color: var(--green); }
+
+.detail-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: 2px;
+    background: var(--green);
+    box-shadow: 0 0 12px rgba(66,255,145,.5);
 }
 
-.preview-thumb:hover,
-.preview-thumb.active {
-    border-color: var(--green);
-    background: rgba(66,255,145,.09);
-    transform: translateY(-3px);
+.tab-content {
+    display: none;
+    animation: tabEnter .35s ease both;
 }
 
-.detail-information {
-    padding: 15px 0;
+.tab-content.active { display: block; }
+
+@keyframes tabEnter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.detail-category {
-    color: var(--green);
-    font-size: 11px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
-}
+.detail-category { color: var(--green); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 18px; }
 
 .detail-information h1 {
     font-size: clamp(35px, 4vw, 58px);
@@ -708,12 +579,7 @@ button { font: inherit; cursor: pointer; }
     background: var(--green);
 }
 
-.detail-description-heading {
-    font-size: 13px;
-    color: white;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
+.detail-description-heading { font-size: 13px; color: white; font-weight: 800; margin-bottom: 12px; }
 
 .detail-description {
     color: #a0ada4;
@@ -733,61 +599,145 @@ button { font: inherit; cursor: pointer; }
     animation: blink .7s infinite;
 }
 
-@keyframes blink {
-    50% { opacity: 0; }
-}
+@keyframes blink { 50% { opacity: 0; } }
 
-.detail-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 27px 0;
-}
+.detail-divider { height: 1px; background: var(--border); margin: 27px 0; }
 
-.detail-features {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    margin-bottom: 30px;
-}
+.detail-features { display: flex; flex-direction: column; gap: 13px; margin-bottom: 30px; }
 
-.detail-feature {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 12px;
-    color: #aab5ad;
-}
+.detail-feature { display: flex; align-items: center; gap: 11px; font-size: 12px; color: #aab5ad; }
+.detail-feature span { color: var(--green); font-weight: 900; }
 
-.detail-feature span {
-    color: var(--green);
+.detail-action { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.detail-note { font-size: 10px; color: #748078; }
+
+/* PAYMENT TAB */
+
+.payment-heading {
+    font-size: 23px;
     font-weight: 900;
+    letter-spacing: -.8px;
+    margin-bottom: 8px;
 }
 
-.detail-action {
+.payment-subtitle {
+    color: #89968e;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.payment-option {
     display: flex;
     align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+    gap: 17px;
+    width: 100%;
+    min-height: 100px;
+    padding: 18px;
+    margin-bottom: 13px;
+    border-radius: 13px;
+    border: 1px solid rgba(66,255,145,.18);
+    background: linear-gradient(120deg, rgba(66,255,145,.07), rgba(255,255,255,.025));
+    transition: .25s;
 }
 
-.detail-action .primary-button {
-    min-width: 160px;
-    text-align: center;
+.payment-option.available:hover {
+    border-color: var(--green);
+    background: rgba(66,255,145,.1);
+    transform: translateY(-2px);
 }
 
-.detail-note {
-    font-size: 10px;
-    color: #748078;
+.payment-option-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(66,255,145,.09);
+    border: 1px solid rgba(66,255,145,.12);
+}
+
+.payment-option-icon img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.payment-option-text { flex: 1; min-width: 0; }
+
+.payment-option-text h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.payment-option-text p {
+    color: #89968e;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.payment-arrow {
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.payment-option.unavailable {
+    background: #181b19;
+    border: 1px solid #343936;
+    opacity: .72;
+    cursor: not-allowed;
+}
+
+.payment-option.unavailable .payment-option-icon {
+    background: #252a27;
+    border-color: #393f3b;
+}
+
+.payment-option.unavailable .payment-option-text h3,
+.payment-option.unavailable .payment-arrow {
+    color: #929a95;
+}
+
+.unavailable-label {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #303633;
+    color: #b1b9b3;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 17px;
+    margin-top: 22px;
+    border-radius: 10px;
+    background: #252a27;
+    border: 1px solid #383f3a;
+    color: #c1c8c3;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.payment-notice-icon {
+    color: #b1bab4;
+    font-size: 16px;
+    flex-shrink: 0;
 }
 
 /* ABOUT */
 
-.benefits {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 30px;
-}
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
 
 .benefit {
     background: rgba(255,255,255,.025);
@@ -796,28 +746,10 @@ button { font: inherit; cursor: pointer; }
     padding: 25px;
 }
 
-.benefit-icon {
-    width: 42px;
-    height: 42px;
-    margin-bottom: 16px;
-}
-
-.benefit-icon img {
-    width: 35px;
-    height: 35px;
-    object-fit: contain;
-}
-
-.benefit h3 {
-    font-size: 14px;
-    margin-bottom: 9px;
-}
-
-.benefit p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--muted);
-}
+.benefit-icon { width: 42px; height: 42px; margin-bottom: 16px; }
+.benefit-icon img { width: 35px; height: 35px; object-fit: contain; }
+.benefit h3 { font-size: 14px; margin-bottom: 9px; }
+.benefit p { font-size: 12px; line-height: 1.7; color: var(--muted); }
 
 /* FOOTER */
 
@@ -830,21 +762,9 @@ button { font: inherit; cursor: pointer; }
     gap: 20px;
 }
 
-.footer p {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.footer-links {
-    display: flex;
-    gap: 20px;
-}
-
-.footer-links a {
-    color: #9aa79f;
-    font-size: 11px;
-}
-
+.footer p { color: var(--muted); font-size: 11px; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: #9aa79f; font-size: 11px; }
 .footer-links a:hover { color: var(--green); }
 
 /* TOAST */
@@ -867,10 +787,7 @@ button { font: inherit; cursor: pointer; }
     z-index: 700;
 }
 
-.toast.show {
-    opacity: 1;
-    transform: translateY(0);
-}
+.toast.show { opacity: 1; transform: translateY(0); }
 
 /* RESPONSIVE */
 
@@ -889,54 +806,30 @@ button { font: inherit; cursor: pointer; }
     .cart-button { padding: 9px 10px; font-size: 10px; }
     .discord-button { padding: 9px; }
     .discord-button span { display: none; }
-
     .hero { padding: 80px 7%; }
     .hero h1 { letter-spacing: -3px; }
     .stats { gap: 25px; }
-
     .section { padding: 60px 7%; }
     .section-heading { align-items: start; flex-direction: column; }
-
     .carousel-stage { height: 555px; }
     .product-card { width: min(285px, 78vw); }
     .product-image { height: 185px; }
     .orbit { width: 380px; height: 190px; }
     .carousel-glow { width: 300px; }
-
     .benefits { grid-template-columns: 1fr; }
 
-    .product-detail {
-        align-items: flex-start;
-        padding: 25px 6%;
-    }
-
+    .product-detail { align-items: flex-start; padding: 25px 6%; }
     .detail-container { margin: auto 0; }
     .detail-topbar { margin-bottom: 25px; }
-
-    .detail-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
+    .detail-layout { grid-template-columns: 1fr; gap: 28px; }
     .main-preview { height: 300px; }
     .preview-thumb { height: 75px; }
-
-    .detail-information h1 {
-        font-size: 38px;
-    }
-
-    .detail-description { min-height: 100px; }
-
-    .footer {
-        flex-direction: column;
-        text-align: center;
-    }
+    .detail-information h1 { font-size: 38px; }
+    .footer { flex-direction: column; text-align: center; }
 }
 
 @media(prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
@@ -961,10 +854,7 @@ button { font: inherit; cursor: pointer; }
             Cart (<span id="cartCount">0</span>)
         </button>
 
-        <a href="https://discord.gg/xqMFu6vAwU"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="discord-button">
+        <a href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener noreferrer" class="discord-button">
             <img src="Discord.png" alt="Discord">
             <span>Join Discord</span>
         </a>
@@ -978,7 +868,6 @@ button { font: inherit; cursor: pointer; }
 
     <div class="hero-content">
         <div class="eyebrow">Welcome to XenonShop</div>
-
         <h1>Built for the<br><span>next level.</span></h1>
 
         <p>
@@ -993,24 +882,14 @@ button { font: inherit; cursor: pointer; }
         </div>
 
         <div class="stats">
-            <div class="stat">
-                <strong>PREMIUM</strong>
-                <span>Quality products</span>
-            </div>
-            <div class="stat">
-                <strong>DIGITAL</strong>
-                <span>Digital products</span>
-            </div>
-            <div class="stat">
-                <strong>XENON</strong>
-                <span>Made for creators</span>
-            </div>
+            <div class="stat"><strong>PREMIUM</strong><span>Quality products</span></div>
+            <div class="stat"><strong>DIGITAL</strong><span>Digital products</span></div>
+            <div class="stat"><strong>XENON</strong><span>Made for creators</span></div>
         </div>
     </div>
 </section>
 
 <section class="section" id="products">
-
     <div class="section-heading">
         <div>
             <h2>Explore the shop.</h2>
@@ -1041,18 +920,15 @@ button { font: inherit; cursor: pointer; }
                 <div class="product-info">
                     <span class="product-category">VR Development</span>
                     <h3>Z.E.N.O.X Locomotion</h3>
-
                     <p>
-                        A Gorilla Tag-inspired physics locomotion kit
-                        designed for VR game development. Build movement
-                        experiences with physics-based locomotion.
+                        A Gorilla Tag-inspired physics locomotion kit designed
+                        for VR game development. Build movement experiences
+                        with physics-based locomotion.
                     </p>
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
-                        <button class="add-button" onclick="openLocomotion(event)">
-                            View Product ↗
-                        </button>
+                        <button class="add-button" onclick="openLocomotion(event)">View Product ↗</button>
                     </div>
                 </div>
             </article>
@@ -1067,17 +943,11 @@ button { font: inherit; cursor: pointer; }
                 <div class="product-info">
                     <span class="product-category">Game Protection</span>
                     <h3>Z.E.N.O.X Game Protection</h3>
-
-                    <p>
-                        Protection against players attempting to modify
-                        game files or cheat.
-                    </p>
+                    <p>Protection against players attempting to modify game files or cheat.</p>
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
-                        <button class="add-button" onclick="showToast('This product page is coming soon!')">
-                            Coming Soon
-                        </button>
+                        <button class="add-button" onclick="showToast('This product page is coming soon!')">Coming Soon</button>
                     </div>
                 </div>
             </article>
@@ -1092,17 +962,11 @@ button { font: inherit; cursor: pointer; }
                 <div class="product-info">
                     <span class="product-category">Quest Optimization</span>
                     <h3>Z.E.N.O.X Optimization</h3>
-
-                    <p>
-                        Very advanced optimization designed for all Quest
-                        headsets, brought to you by Z.E.N.O.X.
-                    </p>
+                    <p>Very advanced optimization designed for all Quest headsets, brought to you by Z.E.N.O.X.</p>
 
                     <div class="product-bottom">
                         <span class="price">Coming Soon</span>
-                        <button class="add-button" onclick="showToast('This product page is coming soon!')">
-                            Coming Soon
-                        </button>
+                        <button class="add-button" onclick="showToast('This product page is coming soon!')">Coming Soon</button>
                     </div>
                 </div>
             </article>
@@ -1153,7 +1017,6 @@ button { font: inherit; cursor: pointer; }
 <footer class="footer">
     <a href="#" class="logo">XENON<span>SHOP</span></a>
     <p>© 2026 XenonShop. All rights reserved.</p>
-
     <div class="footer-links">
         <a href="#products">Products</a>
         <a href="#about">About</a>
@@ -1169,14 +1032,12 @@ button { font: inherit; cursor: pointer; }
             <button class="back-button" onclick="closeProduct()">
                 <span>←</span> Back to shop
             </button>
-
             <div class="detail-brand">XENONSHOP</div>
         </div>
 
         <div class="detail-layout">
 
             <div class="detail-gallery">
-
                 <div class="main-preview">
                     <img id="mainPreview" src="LocoPreview1.png" alt="Locomotion preview">
                     <div class="preview-label" id="previewLabel">PREVIEW 01 / 04</div>
@@ -1186,50 +1047,104 @@ button { font: inherit; cursor: pointer; }
                     <button class="preview-thumb active" onclick="changePreview(0)">
                         <img src="LocoPreview1.png" alt="Preview 1">
                     </button>
-
                     <button class="preview-thumb" onclick="changePreview(1)">
                         <img src="LocoPreview2.png" alt="Preview 2">
                     </button>
-
                     <button class="preview-thumb" onclick="changePreview(2)">
                         <img src="LocoPreview3.png" alt="Preview 3">
                     </button>
-
                     <button class="preview-thumb" onclick="changePreview(3)">
                         <img src="LocoPreview4.png" alt="Preview 4">
                     </button>
                 </div>
-
             </div>
 
             <div class="detail-information">
 
-                <div class="detail-category">VR DEVELOPMENT / Z.E.N.O.X</div>
-
-                <h1>Z.E.N.O.X<br><span style="color:var(--green)">Locomotion.</span></h1>
-
-                <div class="detail-status">PRODUCT PREVIEW</div>
-
-                <div class="detail-description-heading">About this product</div>
-
-                <p class="detail-description">
-                    <span id="typedDescription"></span><span class="typing-cursor" id="typingCursor"></span>
-                </p>
-
-                <div class="detail-divider"></div>
-
-                <div class="detail-features">
-                    <div class="detail-feature"><span>✓</span> Physics-based VR locomotion</div>
-                    <div class="detail-feature"><span>✓</span> Designed for Gorilla Tag-style movement</div>
-                    <div class="detail-feature"><span>✓</span> Built for VR game developers</div>
+                <!-- SECOND TAB ADDED HERE -->
+                <div class="detail-tabs">
+                    <button class="detail-tab active" data-tab="aboutTab">About</button>
+                    <button class="detail-tab" data-tab="paymentTab">Payment Method</button>
                 </div>
 
-                <div class="detail-action">
-                    <button class="primary-button" onclick="showToast('Z.E.N.O.X Locomotion is coming soon!')">
-                        Coming Soon
-                    </button>
+                <!-- ABOUT TAB -->
+                <div class="tab-content active" id="aboutTab">
+                    <div class="detail-category">VR DEVELOPMENT / Z.E.N.O.X</div>
 
-                    <span class="detail-note">More information coming soon.</span>
+                    <h1>Z.E.N.O.X<br><span style="color:var(--green)">Locomotion.</span></h1>
+
+                    <div class="detail-status">PRODUCT PREVIEW</div>
+
+                    <div class="detail-description-heading">About this product</div>
+
+                    <p class="detail-description">
+                        <span id="typedDescription"></span><span class="typing-cursor" id="typingCursor"></span>
+                    </p>
+
+                    <div class="detail-divider"></div>
+
+                    <div class="detail-features">
+                        <div class="detail-feature"><span>✓</span> Physics-based VR locomotion</div>
+                        <div class="detail-feature"><span>✓</span> Designed for Gorilla Tag-style movement</div>
+                        <div class="detail-feature"><span>✓</span> Built for VR game developers</div>
+                    </div>
+
+                    <div class="detail-action">
+                        <button class="primary-button" onclick="switchTab('paymentTab')">
+                            View Payment Methods
+                        </button>
+                        <span class="detail-note">More information coming soon.</span>
+                    </div>
+                </div>
+
+                <!-- PAYMENT METHOD TAB -->
+                <div class="tab-content" id="paymentTab">
+
+                    <div class="detail-category">PURCHASING / PAYMENT</div>
+
+                    <h2 class="payment-heading">Payment methods.</h2>
+                    <p class="payment-subtitle">
+                        Choose from the currently supported payment methods below.
+                    </p>
+
+                    <!-- GIFT CARDS -->
+                    <div class="payment-option available">
+                        <div class="payment-option-icon">
+                            <img src="Giftcards.png" alt="Gift cards">
+                        </div>
+
+                        <div class="payment-option-text">
+                            <h3>Gift Cards</h3>
+                            <p>Steam and Visa gift cards.</p>
+                        </div>
+
+                        <div class="payment-arrow">↗</div>
+                    </div>
+
+                    <!-- DIRECT CARD PAYMENT -->
+                    <div class="payment-option unavailable">
+                        <div class="payment-option-icon">
+                            <img src="locked.png" alt="Locked">
+                        </div>
+
+                        <div class="payment-option-text">
+                            <h3>Direct Card Payment</h3>
+                            <p>Pay directly using a debit or credit card.</p>
+                            <span class="unavailable-label">Not currently available</span>
+                        </div>
+
+                        <div class="payment-arrow">🔒</div>
+                    </div>
+
+                    <!-- SUPPORT NOTICE -->
+                    <div class="payment-notice">
+                        <div class="payment-notice-icon">ⓘ</div>
+                        <p>
+                            If you have payment issues in the purchasing
+                            please contact us in the discord!
+                        </p>
+                    </div>
+
                 </div>
 
             </div>
@@ -1270,7 +1185,8 @@ function openLocomotion(event) {
     productDetail.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
 
-    // Reset the typing animation each time the page opens.
+    switchTab("aboutTab");
+
     clearInterval(typingTimer);
 
     const output = document.getElementById("typedDescription");
@@ -1282,6 +1198,8 @@ function openLocomotion(event) {
     let character = 0;
 
     setTimeout(() => {
+        if (!productDetail.classList.contains("open")) return;
+
         typingTimer = setInterval(() => {
             output.textContent += descriptionText.charAt(character);
             character++;
@@ -1298,14 +1216,11 @@ function closeProduct() {
     productDetail.classList.remove("open");
     productDetail.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-
     clearInterval(typingTimer);
 }
 
 productDetail.addEventListener("click", event => {
-    if (event.target === productDetail) {
-        closeProduct();
-    }
+    if (event.target === productDetail) closeProduct();
 });
 
 document.addEventListener("keydown", event => {
@@ -1314,7 +1229,33 @@ document.addEventListener("keydown", event => {
     }
 });
 
-/* PREVIEW IMAGE GALLERY */
+/* DETAIL TABS */
+
+const detailTabs = document.querySelectorAll(".detail-tab");
+
+function switchTab(tabId) {
+    document.querySelectorAll(".detail-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === tabId);
+    });
+
+    document.querySelectorAll(".tab-content").forEach(content => {
+        content.classList.toggle("active", content.id === tabId);
+    });
+
+    // Stop typing while the user is looking at payment methods.
+    if (tabId === "paymentTab") {
+        clearInterval(typingTimer);
+        document.getElementById("typingCursor").style.display = "none";
+    }
+}
+
+detailTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        switchTab(tab.dataset.tab);
+    });
+});
+
+/* PREVIEW GALLERY */
 
 const previewImages = [
     "LocoPreview1.png",
@@ -1323,12 +1264,8 @@ const previewImages = [
     "LocoPreview4.png"
 ];
 
-let currentPreview = 0;
-
 function changePreview(index) {
     if (index < 0 || index >= previewImages.length) return;
-
-    currentPreview = index;
 
     const mainImage = document.getElementById("mainPreview");
     const label = document.getElementById("previewLabel");
@@ -1428,27 +1365,19 @@ function previousProduct() {
 nextButton.addEventListener("click", nextProduct);
 previousButton.addEventListener("click", previousProduct);
 
-// Mouse wheel rotation.
-
 stage.addEventListener("wheel", event => {
     if (visibleCards.length < 2) return;
 
     event.preventDefault();
 
     if (wheelLocked) return;
-
     wheelLocked = true;
 
-    if (event.deltaY > 0 || event.deltaX > 0) {
-        nextProduct();
-    } else {
-        previousProduct();
-    }
+    if (event.deltaY > 0 || event.deltaX > 0) nextProduct();
+    else previousProduct();
 
     setTimeout(() => wheelLocked = false, 650);
 }, { passive: false });
-
-// Drag navigation.
 
 stage.addEventListener("pointerdown", event => {
     dragStart = { x: event.clientX };
@@ -1466,11 +1395,7 @@ stage.addEventListener("pointerup", event => {
     dragStart = null;
 });
 
-stage.addEventListener("pointercancel", () => {
-    dragStart = null;
-});
-
-// Keyboard navigation.
+stage.addEventListener("pointercancel", () => dragStart = null);
 
 document.addEventListener("keydown", event => {
     if (productDetail.classList.contains("open")) return;
@@ -1479,7 +1404,7 @@ document.addEventListener("keydown", event => {
     if (event.key === "ArrowLeft") previousProduct();
 });
 
-// Product filters.
+/* FILTERS */
 
 const filterButtons = document.querySelectorAll(".filter");
 
