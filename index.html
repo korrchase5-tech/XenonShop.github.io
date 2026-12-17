@@ -100,6 +100,12 @@ button {
     color: var(--green);
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .cart-button {
     background: rgba(66,255,145,.1);
     color: var(--green);
@@ -107,6 +113,37 @@ button {
     padding: 11px 18px;
     border-radius: 9px;
     font-weight: 700;
+}
+
+/* DISCORD BUTTON */
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .25s;
+    white-space: nowrap;
+}
+
+.discord-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.discord-button:hover {
+    background: rgba(66,255,145,.1);
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-2px);
 }
 
 /* HERO */
@@ -652,12 +689,20 @@ button {
     .benefits {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .navbar {
+        padding: 0 4%;
+    }
 }
 
 @media(max-width: 600px) {
     .navbar {
         padding: 0 5%;
         height: 70px;
+    }
+
+    .logo {
+        font-size: 20px;
     }
 
     .nav-links {
@@ -672,9 +717,27 @@ button {
         display: none;
     }
 
+    .nav-actions {
+        gap: 7px;
+    }
+
     .cart-button {
-        padding: 9px 12px;
-        font-size: 11px;
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .discord-button {
+        padding: 9px;
+        gap: 0;
+    }
+
+    .discord-button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .discord-button span {
+        display: none;
     }
 
     .hero {
@@ -756,9 +819,23 @@ button {
         <a href="#about">About</a>
     </nav>
 
-    <button class="cart-button" onclick="showToast('Your cart has ' + cart.length + ' item(s).')">
-        Cart (<span id="cartCount">0</span>)
-    </button>
+    <div class="nav-actions">
+
+        <button class="cart-button" onclick="showToast('Your cart has ' + cart.length + ' item(s).')">
+            Cart (<span id="cartCount">0</span>)
+        </button>
+
+        <a
+            href="YOUR_DISCORD_INVITE_LINK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="discord-button"
+        >
+            <img src="Discord.png" alt="Discord">
+            <span>Join Discord</span>
+        </a>
+
+    </div>
 </header>
 
 <main>
