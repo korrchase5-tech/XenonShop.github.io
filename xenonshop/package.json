@@ -1,0 +1,16 @@
+{
+  "name": "xenonshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "XenonShop storefront, order API and Discord sales bot",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": { "node": ">=18.17" },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}

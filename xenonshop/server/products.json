@@ -1,0 +1,5 @@
+[
+  { "id": "locomotion",   "title": "Z.E.N.O.X Locomotion",      "price": 25, "file": "locomotion.zip" },
+  { "id": "protection",   "title": "Z.E.N.O.X Game Protection", "price": 15, "file": "protection.zip" },
+  { "id": "optimization", "title": "Z.E.N.O.X Optimization",    "price": 10, "file": "optimization.zip" }
+]
