@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XenonShop | Premium Digital Products</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,58 +13,68 @@
 <style>
 :root {
     --green: #42ff91;
-    --bg: #070a08;
-    --muted: #89968e;
+    --green-dark: #19c967;
+    --bg: #050806;
+    --panel: #0b110e;
+    --text: #f3fff7;
+    --muted: #89958e;
     --border: rgba(255,255,255,.08);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    background: var(--bg);
-    color: #f4fff7;
-    font-family: Inter, sans-serif;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(28,120,67,.15), transparent 45%),
+        var(--bg);
+    color: var(--text);
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse at 15% 5%, rgba(27,255,117,.13), transparent 35%),
-        radial-gradient(ellipse at 85% 35%, rgba(0,180,85,.09), transparent 35%);
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
-
-/* NAVIGATION */
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
 .navbar {
-    height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 8%;
-    border-bottom: 1px solid var(--border);
-    background: rgba(7,10,8,.85);
-    backdrop-filter: blur(20px);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,8,6,.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
     z-index: 100;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 22px;
     font-weight: 900;
-    letter-spacing: -1.5px;
+    letter-spacing: -1px;
 }
 
-.logo span { color: var(--green); }
+.logo span {
+    color: var(--green);
+}
 
 .nav-links {
     display: flex;
@@ -72,12 +83,15 @@ button { font: inherit; cursor: pointer; }
 }
 
 .nav-links a {
+    color: #aab5ad;
     font-size: 13px;
-    color: #a9b5ad;
+    font-weight: 600;
     transition: .2s;
 }
 
-.nav-links a:hover { color: var(--green); }
+.nav-links a:hover {
+    color: var(--green);
+}
 
 .nav-actions {
     display: flex;
@@ -85,754 +99,785 @@ button { font: inherit; cursor: pointer; }
     gap: 12px;
 }
 
-.cart-button {
-    background: rgba(66,255,145,.1);
-    color: var(--green);
-    border: 1px solid rgba(66,255,145,.25);
-    padding: 11px 18px;
-    border-radius: 9px;
-    font-weight: 700;
-}
-
-.discord-button {
-    display: inline-flex;
+.discord-btn,
+.cart-btn {
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
-    padding: 11px 16px;
+    padding: 11px 17px;
     border-radius: 9px;
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.12);
-    color: white;
-    font-size: 12px;
-    font-weight: 800;
-    transition: .25s;
-}
-
-.discord-button img {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-}
-
-.discord-button:hover {
-    background: rgba(66,255,145,.1);
-    border-color: var(--green);
-    color: var(--green);
-    transform: translateY(-2px);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 590px;
-    display: flex;
-    align-items: center;
-    padding: 90px 10%;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-content { max-width: 720px; position: relative; z-index: 2; }
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 14px;
-    border-radius: 50px;
-    border: 1px solid rgba(66,255,145,.2);
-    background: rgba(66,255,145,.07);
-    color: var(--green);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-}
-
-.eyebrow::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 12px var(--green);
-}
-
-.hero h1 {
-    font-size: clamp(48px, 7vw, 83px);
-    line-height: .99;
-    letter-spacing: -5px;
-    font-weight: 900;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    background: linear-gradient(90deg, #42ff91, #a5ffc7);
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-.hero p {
-    max-width: 530px;
-    line-height: 1.8;
-    color: #9aa79f;
-    font-size: 15px;
-}
-
-.hero-actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
-
-.primary-button, .secondary-button {
-    padding: 15px 23px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 800;
-    transition: .25s;
-}
-
-.primary-button {
-    background: linear-gradient(120deg, #42ff91, #16d878);
-    color: #04150b;
-    border: none;
-    box-shadow: 0 8px 35px rgba(39,255,130,.16);
-}
-
-.primary-button:hover { transform: translateY(-3px); }
-
-.secondary-button {
-    color: white;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,.035);
-}
-
-.secondary-button:hover { border-color: rgba(66,255,145,.5); color: var(--green); }
-
-.hero-glow {
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    right: 8%;
-    top: 90px;
-    border-radius: 50%;
-    background: rgba(30,255,120,.07);
-    filter: blur(100px);
-}
-
-.stats { display: flex; gap: 55px; margin-top: 55px; }
-.stat strong { display: block; font-size: 22px; }
-.stat span { font-size: 11px; color: var(--muted); margin-top: 5px; display: block; }
-
-/* PRODUCTS */
-
-.section { padding: 75px 10%; }
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 35px;
-    gap: 20px;
-}
-
-.section-heading h2 { font-size: 34px; letter-spacing: -1.5px; font-weight: 900; }
-.section-heading p { color: var(--muted); font-size: 13px; margin-top: 9px; }
-
-.filters { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 27px; }
-
-.filter {
-    border: 1px solid var(--border);
-    color: #aab5ad;
-    background: #101612;
-    padding: 10px 16px;
-    border-radius: 8px;
+    background: #101813;
+    color: white;
     font-size: 12px;
     font-weight: 700;
     transition: .2s;
 }
 
-.filter:hover, .filter.active {
-    color: #06150b;
-    background: var(--green);
+.discord-btn:hover,
+.cart-btn:hover {
     border-color: var(--green);
+    color: var(--green);
 }
 
-/* CAROUSEL */
+.discord-btn img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
 
-.carousel-area { position: relative; width: 100%; perspective: 1500px; margin-top: 15px; }
+.hero {
+    min-height: 740px;
+    padding: 180px 8% 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-badge {
+    border: 1px solid rgba(66,255,145,.22);
+    background: rgba(66,255,145,.07);
+    color: var(--green);
+    padding: 9px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 27px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    line-height: 1.04;
+    letter-spacing: -5px;
+    font-weight: 900;
+    max-width: 900px;
+}
+
+.hero h1 span {
+    color: var(--green);
+    text-shadow: 0 0 45px rgba(66,255,145,.2);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-top: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.primary-btn,
+.secondary-btn {
+    border-radius: 9px;
+    padding: 15px 23px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #031008;
+    border: 1px solid var(--green);
+}
+
+.primary-btn:hover {
+    background: white;
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    background: rgba(255,255,255,.04);
+    color: white;
+    border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 65px;
+    margin-top: 75px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.stat h2 {
+    color: var(--green);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.stat p {
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.section {
+    padding: 100px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading .eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 13px;
+    font-size: 13px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 35px 0 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: 1px solid var(--border);
+    background: #0b110e;
+    color: #aab5ad;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: rgba(66,255,145,.1);
+    color: var(--green);
+    border-color: rgba(66,255,145,.4);
+}
+
+/* PRODUCT CIRCLE */
+
+.carousel-container {
+    width: 100%;
+    max-width: 1050px;
+    height: 510px;
+    margin: 0 auto;
+    position: relative;
+    perspective: 1200px;
+    overflow: hidden;
+    touch-action: pan-y;
+}
 
 .carousel-stage {
-    position: relative;
-    height: 570px;
+    position: absolute;
     width: 100%;
+    height: 100%;
     transform-style: preserve-3d;
-    overflow: visible;
-    touch-action: pan-y;
-    user-select: none;
-}
-
-.orbit {
-    position: absolute;
-    width: 690px;
-    height: 260px;
-    left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%) rotateX(68deg);
-    border: 1px solid rgba(66,255,145,.17);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.orbit::before, .orbit::after {
-    content: "";
-    position: absolute;
-    inset: 25px -55px;
-    border: 1px solid rgba(66,255,145,.08);
-    border-radius: 50%;
-}
-
-.orbit::after { inset: -35px 70px; }
-
-.carousel-glow {
-    position: absolute;
-    width: 480px;
-    height: 240px;
-    left: 50%;
-    top: 52%;
-    transform: translate(-50%, -50%);
-    background: rgba(30,255,120,.11);
-    filter: blur(100px);
-    pointer-events: none;
 }
 
 .product-card {
     position: absolute;
-    width: 340px;
+    top: 50%;
     left: 50%;
-    top: 48%;
+    width: 265px;
+    min-height: 350px;
+    padding: 18px;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #111b14, #080d0a);
+    border: 1px solid rgba(255,255,255,.09);
     transform-style: preserve-3d;
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 19px;
-    overflow: hidden;
-    background: linear-gradient(145deg, #17231b, #0a100c 75%);
-    box-shadow: 0 30px 80px rgba(0,0,0,.55);
-    transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .65s ease, filter .65s ease;
+    transition:
+        transform .65s cubic-bezier(.2,.8,.2,1),
+        opacity .5s,
+        filter .5s;
     cursor: pointer;
-    will-change: transform;
-    backface-visibility: hidden;
+    overflow: hidden;
 }
 
-.product-card.is-active {
-    border-color: rgba(66,255,145,.55);
-    box-shadow: 0 35px 100px rgba(0,0,0,.65), 0 0 45px rgba(66,255,145,.12);
+.product-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(66,255,145,.12), transparent 65%);
+    pointer-events: none;
 }
 
 .product-image {
-    height: 220px;
+    width: 100%;
+    height: 190px;
+    border-radius: 11px;
+    background: #080d0a;
+    border: 1px solid rgba(255,255,255,.06);
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at center, rgba(66,255,145,.17), transparent 65%), linear-gradient(145deg, #111b14, #090e0b);
-    border-bottom: 1px solid rgba(255,255,255,.07);
+    align-items: center;
     overflow: hidden;
+    position: relative;
 }
 
-.product-image img { width: 100%; height: 100%; object-fit: contain; padding: 22px; transition: transform .5s; pointer-events: none; }
-.product-card.is-active .product-image img { transform: scale(1.08); }
+.product-image img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
 
-.image-placeholder { font-size: 65px; font-weight: 900; color: var(--green); }
-
-.product-info { padding: 23px; }
-.product-category { color: var(--green); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; }
-.product-info h3 { font-size: 19px; margin: 12px 0 9px; }
-.product-info p { color: #89968e; font-size: 12px; line-height: 1.75; min-height: 63px; }
-
-.product-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; gap: 10px; }
-.price { font-size: 15px; font-weight: 900; }
-
-.add-button {
-    border: 1px solid rgba(66,255,145,.25);
-    background: rgba(66,255,145,.09);
+.product-category {
     color: var(--green);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 800;
-    transition: .2s;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 19px;
 }
 
-.add-button:hover { background: var(--green); color: #04150b; }
+.product-card h3 {
+    font-size: 17px;
+    margin-top: 8px;
+    font-weight: 800;
+}
+
+.product-card p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+.view-product {
+    width: 100%;
+    padding: 11px;
+    border-radius: 7px;
+    margin-top: 16px;
+    border: 1px solid rgba(66,255,145,.35);
+    background: rgba(66,255,145,.08);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    position: relative;
+    z-index: 2;
+}
+
+.view-product:hover {
+    background: var(--green);
+    color: #031008;
+}
 
 .carousel-controls {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 20px;
-    margin-top: -2px;
-    position: relative;
-    z-index: 10;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
 }
 
 .carousel-arrow {
-    width: 43px;
-    height: 43px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: #101813;
+    color: white;
     border-radius: 50%;
+    font-size: 20px;
+    transition: .2s;
+}
+
+.carousel-arrow:hover {
     color: var(--green);
-    background: rgba(66,255,145,.07);
-    border: 1px solid rgba(66,255,145,.25);
-    font-size: 19px;
-    transition: .25s;
+    border-color: var(--green);
 }
 
-.carousel-arrow:hover { background: var(--green); color: #06150b; }
-.carousel-counter { color: #89968e; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-.carousel-hint { color: #718078; font-size: 10px; text-align: center; margin-top: 16px; letter-spacing: 1px; text-transform: uppercase; }
-
-/* PRODUCT DETAIL */
-
-.product-detail {
-    position: fixed;
-    inset: 0;
-    z-index: 500;
-    background: rgba(4,8,5,.96);
-    backdrop-filter: blur(25px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 45px 6%;
-    overflow-y: auto;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity .45s ease, visibility .45s ease;
-}
-
-.product-detail.open { opacity: 1; visibility: visible; pointer-events: auto; }
-
-.detail-container {
-    width: 100%;
-    max-width: 1250px;
-    transform: scale(.88) translateY(35px);
-    opacity: 0;
-    transition: transform .65s cubic-bezier(.16,1,.3,1), opacity .45s ease;
-}
-
-.product-detail.open .detail-container { transform: scale(1) translateY(0); opacity: 1; }
-
-.detail-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 35px; }
-
-.back-button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #a4b0a8;
-    background: transparent;
-    border: none;
-    font-size: 13px;
+.carousel-counter {
+    color: var(--muted);
+    font-size: 12px;
     font-weight: 700;
 }
 
-.back-button:hover { color: var(--green); }
-.detail-brand { font-size: 12px; font-weight: 900; letter-spacing: 2px; color: var(--green); }
+/* ABOUT */
 
-.detail-layout {
+.about-grid {
     display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 65px;
-    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 55px;
 }
 
-.detail-gallery { min-width: 0; }
+.about-card {
+    padding: 27px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #0e1711, #080d0a);
+    border-radius: 13px;
+    transition: .3s;
+}
 
-.main-preview {
-    width: 100%;
-    height: 440px;
-    border-radius: 18px;
-    border: 1px solid rgba(66,255,145,.18);
-    background: radial-gradient(circle at center, rgba(66,255,145,.12), transparent 65%), linear-gradient(145deg, #131d16, #090e0b);
-    overflow: hidden;
+.about-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(66,255,145,.3);
+}
+
+.about-card img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    margin-bottom: 22px;
+}
+
+.about-card h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* PRODUCT DETAIL */
+
+.detail-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(18px);
+    z-index: 200;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+    overflow-y: auto;
+}
+
+.detail-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.detail-window {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 570px;
+    background: #0b110e;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     position: relative;
+    overflow: hidden;
+    transform: scale(.88) translateY(30px);
+    transition: .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.detail-overlay.open .detail-window {
+    transform: scale(1) translateY(0);
+}
+
+.close-detail {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.06);
+    color: white;
+    border: 1px solid var(--border);
+    font-size: 20px;
+    z-index: 5;
+}
+
+.close-detail:hover {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.detail-gallery {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, rgba(66,255,145,.08), transparent 65%);
+}
+
+.main-preview {
+    height: 360px;
+    width: 100%;
+    border-radius: 13px;
+    background: #070c09;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .main-preview img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 12px;
-    transition: opacity .25s ease, transform .35s ease;
 }
 
-.main-preview img.changing { opacity: 0; transform: scale(.96); }
-
-.preview-label {
-    position: absolute;
-    bottom: 17px;
-    left: 18px;
-    padding: 8px 12px;
-    background: rgba(0,0,0,.6);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 7px;
-    color: #c3d0c8;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    pointer-events: none;
-}
-
-.preview-thumbnails { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
-
-.preview-thumb {
-    height: 95px;
-    padding: 5px;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #101811;
-    border: 1px solid rgba(255,255,255,.08);
-    transition: .25s;
-}
-
-.preview-thumb img { width: 100%; height: 100%; object-fit: contain; }
-.preview-thumb:hover, .preview-thumb.active { border-color: var(--green); background: rgba(66,255,145,.09); transform: translateY(-3px); }
-
-/* DETAIL TABS */
-
-.detail-information { padding: 15px 0; min-width: 0; }
-
-.detail-tabs {
+.thumbnail-row {
     display: flex;
-    align-items: center;
-    gap: 25px;
-    border-bottom: 1px solid rgba(255,255,255,.09);
-    margin-bottom: 25px;
+    gap: 10px;
+    margin-top: 13px;
 }
 
-.detail-tab {
-    position: relative;
-    padding: 0 0 14px;
-    background: transparent;
+.thumbnail {
+    width: 65px;
+    height: 60px;
+    background: #080d0a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: .6;
+    transition: .2s;
+}
+
+.thumbnail.active,
+.thumbnail:hover {
+    opacity: 1;
+    border-color: var(--green);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.detail-content {
+    padding: 65px 42px 35px;
+}
+
+.detail-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.detail-content h2 {
+    font-size: 31px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-top: 13px;
+}
+
+.detail-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid var(--border);
+    margin-top: 32px;
+}
+
+.tab-btn {
     border: none;
-    color: #7f8c83;
+    background: none;
+    color: var(--muted);
+    padding: 0 0 13px;
     font-size: 12px;
     font-weight: 800;
-    transition: color .2s;
+    border-bottom: 2px solid transparent;
 }
 
-.detail-tab:hover { color: white; }
-
-.detail-tab.active { color: var(--green); }
-
-.detail-tab.active::after {
-    content: "";
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--green);
-    box-shadow: 0 0 12px rgba(66,255,145,.5);
+.tab-btn.active {
+    color: var(--green);
+    border-color: var(--green);
 }
 
 .tab-content {
     display: none;
-    animation: tabEnter .35s ease both;
+    padding-top: 23px;
 }
 
-.tab-content.active { display: block; }
-
-@keyframes tabEnter {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+.tab-content.active {
+    display: block;
 }
 
-.detail-category { color: var(--green); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 18px; }
-
-.detail-information h1 {
-    font-size: clamp(35px, 4vw, 58px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    line-height: 1.05;
-    margin-bottom: 18px;
-}
-
-.detail-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid rgba(66,255,145,.2);
-    color: var(--green);
-    background: rgba(66,255,145,.07);
-    border-radius: 30px;
-    padding: 8px 12px;
-    font-size: 10px;
-    font-weight: 800;
-    margin-bottom: 28px;
-}
-
-.detail-status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-}
-
-.detail-description-heading { font-size: 13px; color: white; font-weight: 800; margin-bottom: 12px; }
-
-.detail-description {
-    color: #a0ada4;
+.tab-content h3 {
     font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.tab-content p {
+    color: var(--muted);
+    font-size: 11px;
     line-height: 1.9;
-    min-height: 110px;
-    white-space: pre-wrap;
 }
 
-.typing-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 14px;
-    background: var(--green);
-    margin-left: 3px;
-    vertical-align: -2px;
-    animation: blink .7s infinite;
+.feature-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
 }
 
-@keyframes blink { 50% { opacity: 0; } }
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #c7d3ca;
+    font-size: 11px;
+}
 
-.detail-divider { height: 1px; background: var(--border); margin: 27px 0; }
-
-.detail-features { display: flex; flex-direction: column; gap: 13px; margin-bottom: 30px; }
-
-.detail-feature { display: flex; align-items: center; gap: 11px; font-size: 12px; color: #aab5ad; }
-.detail-feature span { color: var(--green); font-weight: 900; }
-
-.detail-action { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-.detail-note { font-size: 10px; color: #748078; }
-
-/* PAYMENT TAB */
-
-.payment-heading {
-    font-size: 23px;
+.feature span {
+    color: var(--green);
     font-weight: 900;
-    letter-spacing: -.8px;
-    margin-bottom: 8px;
 }
 
-.payment-subtitle {
-    color: #89968e;
-    font-size: 12px;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
+/* PAYMENT */
 
 .payment-option {
     display: flex;
     align-items: center;
-    gap: 17px;
-    width: 100%;
-    min-height: 100px;
-    padding: 18px;
-    margin-bottom: 13px;
-    border-radius: 13px;
-    border: 1px solid rgba(66,255,145,.18);
-    background: linear-gradient(120deg, rgba(66,255,145,.07), rgba(255,255,255,.025));
-    transition: .25s;
-}
-
-.payment-option.available:hover {
-    border-color: var(--green);
-    background: rgba(66,255,145,.1);
-    transform: translateY(-2px);
-}
-
-.payment-option-icon {
-    width: 54px;
-    height: 54px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    gap: 15px;
+    padding: 17px;
+    background: #101813;
+    border: 1px solid rgba(66,255,145,.22);
     border-radius: 11px;
-    background: rgba(66,255,145,.09);
-    border: 1px solid rgba(66,255,145,.12);
+    margin-bottom: 13px;
+    transition: .2s;
 }
 
-.payment-option-icon img {
-    width: 35px;
-    height: 35px;
+.payment-option.gift-option {
+    cursor: pointer;
+}
+
+.payment-option.gift-option:hover {
+    border-color: var(--green);
+    background: rgba(66,255,145,.07);
+}
+
+.payment-option img {
+    width: 43px;
+    height: 43px;
     object-fit: contain;
-}
-
-.payment-option-text { flex: 1; min-width: 0; }
-
-.payment-option-text h3 {
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 6px;
-}
-
-.payment-option-text p {
-    color: #89968e;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.payment-arrow {
-    color: var(--green);
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.payment-option.unavailable {
-    background: #181b19;
-    border: 1px solid #343936;
-    opacity: .72;
-    cursor: not-allowed;
-}
-
-.payment-option.unavailable .payment-option-icon {
-    background: #252a27;
-    border-color: #393f3b;
-}
-
-.payment-option.unavailable .payment-option-text h3,
-.payment-option.unavailable .payment-arrow {
-    color: #929a95;
-}
-
-.unavailable-label {
-    display: inline-block;
-    margin-top: 7px;
-    padding: 5px 8px;
-    border-radius: 5px;
-    background: #303633;
-    color: #b1b9b3;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-}
-
-.payment-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 17px;
-    margin-top: 22px;
-    border-radius: 10px;
-    background: #252a27;
-    border: 1px solid #383f3a;
-    color: #c1c8c3;
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-.payment-notice-icon {
-    color: #b1bab4;
-    font-size: 16px;
     flex-shrink: 0;
 }
 
-/* ABOUT */
+.payment-option h4 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
 
-.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+.payment-option p {
+    font-size: 10px;
+    color: var(--muted);
+}
 
-.benefit {
-    background: rgba(255,255,255,.025);
+.payment-option.disabled {
+    opacity: .45;
+    border-color: var(--border);
+    cursor: not-allowed;
+    position: relative;
+}
+
+.unavailable {
+    margin-left: auto;
+    color: #929b94;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.support-notice {
+    padding: 14px;
+    background: rgba(255,255,255,.035);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 25px;
+    border-radius: 9px;
+    margin-top: 19px;
+    color: #aab5ad;
+    font-size: 10px;
+    line-height: 1.8;
 }
 
-.benefit-icon { width: 42px; height: 42px; margin-bottom: 16px; }
-.benefit-icon img { width: 35px; height: 35px; object-fit: contain; }
-.benefit h3 { font-size: 14px; margin-bottom: 9px; }
-.benefit p { font-size: 12px; line-height: 1.7; color: var(--muted); }
-
-/* FOOTER */
-
-.footer {
-    padding: 40px 10%;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+.support-notice span {
+    color: var(--green);
+    font-weight: 800;
 }
 
-.footer p { color: var(--muted); font-size: 11px; }
-.footer-links { display: flex; gap: 20px; }
-.footer-links a { color: #9aa79f; font-size: 11px; }
-.footer-links a:hover { color: var(--green); }
-
-/* TOAST */
+/* TOAST + FOOTER */
 
 .toast {
     position: fixed;
     bottom: 25px;
-    right: 25px;
-    background: #14251a;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: #14231a;
     border: 1px solid rgba(66,255,145,.3);
     color: var(--green);
-    padding: 15px 20px;
-    border-radius: 10px;
+    padding: 14px 20px;
+    border-radius: 9px;
     font-size: 12px;
     font-weight: 700;
+    z-index: 500;
     opacity: 0;
-    transform: translateY(15px);
     transition: .3s;
-    pointer-events: none;
-    z-index: 700;
 }
 
-.toast.show { opacity: 1; transform: translateY(0); }
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
-    .detail-layout { gap: 30px; }
-    .main-preview { height: 350px; }
-    .product-card { width: 310px; }
-    .orbit { width: 550px; }
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
 }
 
-@media(max-width: 700px) {
-    .navbar { padding: 0 5%; }
-    .nav-links { gap: 13px; }
-    .nav-links a { font-size: 11px; }
-    .nav-links a:nth-child(2) { display: none; }
-    .cart-button { padding: 9px 10px; font-size: 10px; }
-    .discord-button { padding: 9px; }
-    .discord-button span { display: none; }
-    .hero { padding: 80px 7%; }
-    .hero h1 { letter-spacing: -3px; }
-    .stats { gap: 25px; }
-    .section { padding: 60px 7%; }
-    .section-heading { align-items: start; flex-direction: column; }
-    .carousel-stage { height: 555px; }
-    .product-card { width: min(285px, 78vw); }
-    .product-image { height: 185px; }
-    .orbit { width: 380px; height: 190px; }
-    .carousel-glow { width: 300px; }
-    .benefits { grid-template-columns: 1fr; }
-
-    .product-detail { align-items: flex-start; padding: 25px 6%; }
-    .detail-container { margin: auto 0; }
-    .detail-topbar { margin-bottom: 25px; }
-    .detail-layout { grid-template-columns: 1fr; gap: 28px; }
-    .main-preview { height: 300px; }
-    .preview-thumb { height: 75px; }
-    .detail-information h1 { font-size: 38px; }
-    .footer { flex-direction: column; text-align: center; }
+footer {
+    padding: 35px 7%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
+footer p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+footer span {
+    color: var(--green);
+}
+
+@media(max-width: 850px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .detail-window {
+        grid-template-columns: 1fr;
+        max-width: 570px;
+    }
+
+    .detail-gallery {
+        padding: 25px;
+    }
+
+    .main-preview {
+        height: 260px;
+    }
+
+    .detail-content {
+        padding: 30px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-overlay {
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        height: 68px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .discord-btn {
+        padding: 9px;
+    }
+
+    .discord-btn span {
+        display: none;
+    }
+
+    .cart-btn {
+        padding: 9px 12px;
+    }
+
+    .hero {
+        min-height: 690px;
+        padding-top: 150px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-stats {
+        gap: 30px;
+    }
+
+    .carousel-container {
+        height: 430px;
+    }
+
+    .product-card {
+        width: 235px;
+        min-height: 330px;
+    }
+
+    .product-image {
+        height: 165px;
+    }
+
+    .section {
+        padding: 75px 5%;
+    }
+
+    .detail-overlay {
+        padding: 10px;
+    }
+
+    .detail-content h2 {
+        font-size: 25px;
+    }
+
+    .unavailable {
+        font-size: 8px;
     }
 }
 </style>
@@ -844,309 +889,218 @@ button { font: inherit; cursor: pointer; }
     <a href="#" class="logo">XENON<span>SHOP</span></a>
 
     <nav class="nav-links">
-        <a href="#">Home</a>
+        <a href="#home">Home</a>
         <a href="#products">Products</a>
         <a href="#about">About</a>
     </nav>
 
     <div class="nav-actions">
-        <button class="cart-button" onclick="showToast('Your cart has ' + cart.length + ' item(s).')">
-            Cart (<span id="cartCount">0</span>)
-        </button>
-
-        <a href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener noreferrer" class="discord-button">
-            <img src="Discord.png" alt="Discord">
-            <span>Join Discord</span>
+        <a class="discord-btn" href="YOUR_DISCORD_INVITE_LINK" target="_blank">
+            <img src="./Discord.png" alt="Discord"
+                 onerror="this.style.display='none'">
+            <span>Discord</span>
         </a>
+
+        <button class="cart-btn" onclick="showToast('Cart coming soon!')">
+            Cart
+        </button>
     </div>
 </header>
 
 <main>
+<section class="hero" id="home">
+    <div class="hero-badge">WELCOME TO XENONSHOP</div>
 
-<section class="hero">
-    <div class="hero-glow"></div>
+    <h1>Built for the <span>next level.</span></h1>
 
-    <div class="hero-content">
-        <div class="eyebrow">Welcome to XenonShop</div>
-        <h1>Built for the<br><span>next level.</span></h1>
+    <p>
+        Discover premium digital products, tools, and resources
+        designed to take your projects further.
+    </p>
 
-        <p>
-            Discover premium digital products, development tools,
-            and experiences made for creators and developers.
-            Everything you need, in one place.
-        </p>
+    <div class="hero-buttons">
+        <a href="#products" class="primary-btn">Explore Products</a>
+        <a href="#about" class="secondary-btn">Learn More</a>
+    </div>
 
-        <div class="hero-actions">
-            <a href="#products" class="primary-button">Explore Products ↗</a>
-            <a href="#about" class="secondary-button">Learn More</a>
+    <div class="hero-stats">
+        <div class="stat">
+            <h2>03+</h2>
+            <p>Products</p>
         </div>
-
-        <div class="stats">
-            <div class="stat"><strong>PREMIUM</strong><span>Quality products</span></div>
-            <div class="stat"><strong>DIGITAL</strong><span>Digital products</span></div>
-            <div class="stat"><strong>XENON</strong><span>Made for creators</span></div>
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Digital</p>
+        </div>
+        <div class="stat">
+            <h2>Z.E.N.O.X</h2>
+            <p>Powered</p>
         </div>
     </div>
 </section>
 
 <section class="section" id="products">
     <div class="section-heading">
-        <div>
-            <h2>Explore the shop.</h2>
-            <p>Find something made to upgrade your projects.</p>
-        </div>
+        <div class="eyebrow">THE COLLECTION</div>
+        <h2>Our Products</h2>
+        <p>Explore the tools and products available at XenonShop.</p>
     </div>
 
     <div class="filters">
-        <button class="filter active" data-filter="all">All Products</button>
-        <button class="filter" data-filter="vr">VR Development</button>
-        <button class="filter" data-filter="software">Software</button>
-        <button class="filter" data-filter="assets">Assets</button>
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="vr">VR Development</button>
+        <button class="filter-btn" data-filter="software">Game Protection</button>
+        <button class="filter-btn" data-filter="assets">Optimization</button>
     </div>
 
-    <div class="carousel-area">
-        <div class="carousel-glow"></div>
-        <div class="orbit"></div>
-
+    <div class="carousel-container" id="carouselContainer">
         <div class="carousel-stage" id="carouselStage">
 
-            <article class="product-card" data-category="vr">
+            <article class="product-card" data-category="vr" data-index="0">
                 <div class="product-image">
-                    <img src="Zenox_Logo.png" alt="Z.E.N.O.X Locomotion"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="image-placeholder" style="display:none;">Z</div>
+                    <img src="./Zenox_Logo.png" alt="Z.E.N.O.X Locomotion">
                 </div>
-
-                <div class="product-info">
-                    <span class="product-category">VR Development</span>
-                    <h3>Z.E.N.O.X Locomotion</h3>
-                    <p>
-                        A Gorilla Tag-inspired physics locomotion kit designed
-                        for VR game development. Build movement experiences
-                        with physics-based locomotion.
-                    </p>
-
-                    <div class="product-bottom">
-                        <span class="price">Coming Soon</span>
-                        <button class="add-button" onclick="openLocomotion(event)">View Product ↗</button>
-                    </div>
-                </div>
+                <div class="product-category">VR Development</div>
+                <h3>Z.E.N.O.X Locomotion</h3>
+                <p>A Gorilla Tag physics locomotion kit for VR game development.</p>
+                <button class="view-product" onclick="openProduct(0,event)">View Product</button>
             </article>
 
-            <article class="product-card" data-category="software">
+            <article class="product-card" data-category="software" data-index="1">
                 <div class="product-image">
-                    <img src="Zenox_Protection.png" alt="Z.E.N.O.X Game Protection"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="image-placeholder" style="display:none;">Z</div>
+                    <img src="./Zenox_Protection.png" alt="Z.E.N.O.X Game Protection">
                 </div>
-
-                <div class="product-info">
-                    <span class="product-category">Game Protection</span>
-                    <h3>Z.E.N.O.X Game Protection</h3>
-                    <p>Protection against players attempting to modify game files or cheat.</p>
-
-                    <div class="product-bottom">
-                        <span class="price">Coming Soon</span>
-                        <button class="add-button" onclick="showToast('This product page is coming soon!')">Coming Soon</button>
-                    </div>
-                </div>
+                <div class="product-category">Game Protection</div>
+                <h3>Z.E.N.O.X Game Protection</h3>
+                <p>Protection against players attempting to modify game files or cheat.</p>
+                <button class="view-product" onclick="openProduct(1,event)">View Product</button>
             </article>
 
-            <article class="product-card" data-category="assets">
+            <article class="product-card" data-category="assets" data-index="2">
                 <div class="product-image">
-                    <img src="ZenoxOptimization.png" alt="Z.E.N.O.X Optimization"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="image-placeholder" style="display:none;">Z</div>
+                    <img src="./ZenoxOptimization.png" alt="Z.E.N.O.X Optimization">
                 </div>
-
-                <div class="product-info">
-                    <span class="product-category">Quest Optimization</span>
-                    <h3>Z.E.N.O.X Optimization</h3>
-                    <p>Very advanced optimization designed for all Quest headsets, brought to you by Z.E.N.O.X.</p>
-
-                    <div class="product-bottom">
-                        <span class="price">Coming Soon</span>
-                        <button class="add-button" onclick="showToast('This product page is coming soon!')">Coming Soon</button>
-                    </div>
-                </div>
+                <div class="product-category">Quest Optimization</div>
+                <h3>Z.E.N.O.X Optimization</h3>
+                <p>Very advanced optimization designed for all Quest headsets, brought to you by Z.E.N.O.X.</p>
+                <button class="view-product" onclick="openProduct(2,event)">View Product</button>
             </article>
 
         </div>
+    </div>
 
-        <div class="carousel-controls">
-            <button class="carousel-arrow" id="previousProduct">←</button>
-            <span class="carousel-counter" id="carouselCounter">01 / 03</span>
-            <button class="carousel-arrow" id="nextProduct">→</button>
-        </div>
-
-        <p class="carousel-hint">Scroll or drag to rotate the collection</p>
+    <div class="carousel-controls">
+        <button class="carousel-arrow" onclick="rotateCarousel(-1)">‹</button>
+        <span class="carousel-counter" id="carouselCounter">01 / 03</span>
+        <button class="carousel-arrow" onclick="rotateCarousel(1)">›</button>
     </div>
 </section>
 
 <section class="section" id="about">
     <div class="section-heading">
-        <div>
-            <h2>Why XenonShop?</h2>
-            <p>A place for useful products and creative ideas.</p>
-        </div>
+        <div class="eyebrow">WHY XENONSHOP</div>
+        <h2>Made to be different.</h2>
+        <p>Our goal is to provide useful products for creators and developers.</p>
     </div>
 
-    <div class="benefits">
-        <div class="benefit">
-            <div class="benefit-icon"><img src="Quality.png" alt="Quality"></div>
-            <h3>Quality First</h3>
-            <p>Products designed with attention to detail and usability.</p>
+    <div class="about-grid">
+        <div class="about-card">
+            <img src="./Quality.png" alt="Quality">
+            <h3>Quality Products</h3>
+            <p>We focus on providing products with useful features and a polished experience.</p>
         </div>
 
-        <div class="benefit">
-            <div class="benefit-icon"><img src="Unity.png" alt="Unity"></div>
-            <h3>Made for Creators</h3>
-            <p>Tools and resources built around development and creativity.</p>
+        <div class="about-card">
+            <img src="./Unity.png" alt="Unity">
+            <h3>Built for Developers</h3>
+            <p>Tools and resources designed to help developers build and improve their projects.</p>
         </div>
 
-        <div class="benefit">
-            <div class="benefit-icon"><img src="Improving.png" alt="Improving"></div>
+        <div class="about-card">
+            <img src="./Improving.png" alt="Improving">
             <h3>Always Improving</h3>
-            <p>New ideas and products as the XenonShop collection grows.</p>
+            <p>We aim to keep improving our products and bringing new ideas to the shop.</p>
         </div>
     </div>
 </section>
-
 </main>
 
-<footer class="footer">
+<footer>
     <a href="#" class="logo">XENON<span>SHOP</span></a>
     <p>© 2026 XenonShop. All rights reserved.</p>
-    <div class="footer-links">
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-    </div>
+    <p>Powered by <span>Z.E.N.O.X</span></p>
 </footer>
 
-<!-- LOCOMOTION PRODUCT DETAIL -->
+<!-- PRODUCT DETAIL WINDOW -->
 
-<div class="product-detail" id="productDetail" aria-hidden="true">
-    <div class="detail-container">
+<div class="detail-overlay" id="detailOverlay" onclick="overlayClick(event)">
+    <div class="detail-window">
+        <button class="close-detail" onclick="closeProduct()">×</button>
 
-        <div class="detail-topbar">
-            <button class="back-button" onclick="closeProduct()">
-                <span>←</span> Back to shop
-            </button>
-            <div class="detail-brand">XENONSHOP</div>
+        <div class="detail-gallery">
+            <div class="main-preview">
+                <img id="mainPreview" src="./Zenox_Logo.png" alt="Product preview">
+            </div>
+
+            <div class="thumbnail-row" id="thumbnailRow"></div>
         </div>
 
-        <div class="detail-layout">
+        <div class="detail-content">
+            <div class="detail-label" id="detailCategory">VR DEVELOPMENT</div>
+            <h2 id="detailTitle">Z.E.N.O.X Locomotion</h2>
+            <p class="detail-subtitle" id="detailSubtitle">
+                A Gorilla Tag physics locomotion kit.
+            </p>
 
-            <div class="detail-gallery">
-                <div class="main-preview">
-                    <img id="mainPreview" src="LocoPreview1.png" alt="Locomotion preview">
-                    <div class="preview-label" id="previewLabel">PREVIEW 01 / 04</div>
-                </div>
+            <div class="tabs">
+                <button class="tab-btn active" id="aboutTab" onclick="switchTab('about')">About</button>
+                <button class="tab-btn" id="paymentTab" onclick="switchTab('payment')">Payment Method</button>
+            </div>
 
-                <div class="preview-thumbnails">
-                    <button class="preview-thumb active" onclick="changePreview(0)">
-                        <img src="LocoPreview1.png" alt="Preview 1">
-                    </button>
-                    <button class="preview-thumb" onclick="changePreview(1)">
-                        <img src="LocoPreview2.png" alt="Preview 2">
-                    </button>
-                    <button class="preview-thumb" onclick="changePreview(2)">
-                        <img src="LocoPreview3.png" alt="Preview 3">
-                    </button>
-                    <button class="preview-thumb" onclick="changePreview(3)">
-                        <img src="LocoPreview4.png" alt="Preview 4">
-                    </button>
+            <div class="tab-content active" id="aboutContent">
+                <h3>About this product</h3>
+                <p id="detailDescription"></p>
+
+                <div class="feature-list" id="featureList">
+                    <div class="feature"><span>✓</span> Digital product</div>
+                    <div class="feature"><span>✓</span> Developed by Z.E.N.O.X</div>
+                    <div class="feature"><span>✓</span> Designed for developers</div>
                 </div>
             </div>
 
-            <div class="detail-information">
+            <div class="tab-content" id="paymentContent">
+                <h3>Available payment methods</h3>
+                <p>Choose from the available purchasing options below.</p>
 
-                <!-- SECOND TAB ADDED HERE -->
-                <div class="detail-tabs">
-                    <button class="detail-tab active" data-tab="aboutTab">About</button>
-                    <button class="detail-tab" data-tab="paymentTab">Payment Method</button>
-                </div>
-
-                <!-- ABOUT TAB -->
-                <div class="tab-content active" id="aboutTab">
-                    <div class="detail-category">VR DEVELOPMENT / Z.E.N.O.X</div>
-
-                    <h1>Z.E.N.O.X<br><span style="color:var(--green)">Locomotion.</span></h1>
-
-                    <div class="detail-status">PRODUCT PREVIEW</div>
-
-                    <div class="detail-description-heading">About this product</div>
-
-                    <p class="detail-description">
-                        <span id="typedDescription"></span><span class="typing-cursor" id="typingCursor"></span>
-                    </p>
-
-                    <div class="detail-divider"></div>
-
-                    <div class="detail-features">
-                        <div class="detail-feature"><span>✓</span> Physics-based VR locomotion</div>
-                        <div class="detail-feature"><span>✓</span> Designed for Gorilla Tag-style movement</div>
-                        <div class="detail-feature"><span>✓</span> Built for VR game developers</div>
-                    </div>
-
-                    <div class="detail-action">
-                        <button class="primary-button" onclick="switchTab('paymentTab')">
-                            View Payment Methods
-                        </button>
-                        <span class="detail-note">More information coming soon.</span>
+                <div class="payment-option gift-option" onclick="showToast('Contact us on Discord to purchase with gift cards!')">
+                    <img
+                        src="./Giftcards.png"
+                        alt="Gift Cards"
+                        onerror="this.onerror=null;this.src='./Giftcards.PNG';"
+                    >
+                    <div>
+                        <h4>Gift Cards</h4>
+                        <p>Steam and Visa gift cards.</p>
                     </div>
                 </div>
 
-                <!-- PAYMENT METHOD TAB -->
-                <div class="tab-content" id="paymentTab">
-
-                    <div class="detail-category">PURCHASING / PAYMENT</div>
-
-                    <h2 class="payment-heading">Payment methods.</h2>
-                    <p class="payment-subtitle">
-                        Choose from the currently supported payment methods below.
-                    </p>
-
-                    <!-- GIFT CARDS -->
-                    <div class="payment-option available">
-                        <div class="payment-option-icon">
-                            <img src="Giftcards.png" alt="Gift cards">
-                        </div>
-
-                        <div class="payment-option-text">
-                            <h3>Gift Cards</h3>
-                            <p>Steam and Visa gift cards.</p>
-                        </div>
-
-                        <div class="payment-arrow">↗</div>
+                <div class="payment-option disabled">
+                    <img
+                        src="./locked.png"
+                        alt="Locked"
+                        onerror="this.onerror=null;this.src='./Locked.png';"
+                    >
+                    <div>
+                        <h4>Direct Card Payment</h4>
+                        <p>Pay directly using your card.</p>
                     </div>
-
-                    <!-- DIRECT CARD PAYMENT -->
-                    <div class="payment-option unavailable">
-                        <div class="payment-option-icon">
-                            <img src="locked.png" alt="Locked">
-                        </div>
-
-                        <div class="payment-option-text">
-                            <h3>Direct Card Payment</h3>
-                            <p>Pay directly using a debit or credit card.</p>
-                            <span class="unavailable-label">Not currently available</span>
-                        </div>
-
-                        <div class="payment-arrow">🔒</div>
-                    </div>
-
-                    <!-- SUPPORT NOTICE -->
-                    <div class="payment-notice">
-                        <div class="payment-notice-icon">ⓘ</div>
-                        <p>
-                            If you have payment issues in the purchasing
-                            please contact us in the discord!
-                        </p>
-                    </div>
-
+                    <div class="unavailable">NOT CURRENTLY AVAILABLE</div>
                 </div>
 
+                <div class="support-notice">
+                    <span>Need help?</span>
+                    If you have payment issues in the purchasing please contact us in the discord!
+                </div>
             </div>
         </div>
     </div>
@@ -1155,282 +1109,228 @@ button { font: inherit; cursor: pointer; }
 <div class="toast" id="toast"></div>
 
 <script>
-let cart = [];
-
-function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(window.toastTimeout);
-
-    window.toastTimeout = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2800);
-}
-
-/* PRODUCT DETAIL OPEN / CLOSE */
-
-const productDetail = document.getElementById("productDetail");
-
-const descriptionText =
-    "Z.E.N.O.X Locomotion is a Gorilla Tag-inspired physics locomotion kit designed for VR game development. Create smooth, responsive movement experiences using physics-based mechanics. Built to help developers create their own VR movement systems with greater control and customization. More information and features will be revealed soon.";
-
-let typingTimer = null;
-
-function openLocomotion(event) {
-    if (event) event.stopPropagation();
-
-    productDetail.classList.add("open");
-    productDetail.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    switchTab("aboutTab");
-
-    clearInterval(typingTimer);
-
-    const output = document.getElementById("typedDescription");
-    const cursor = document.getElementById("typingCursor");
-
-    output.textContent = "";
-    cursor.style.display = "inline-block";
-
-    let character = 0;
-
-    setTimeout(() => {
-        if (!productDetail.classList.contains("open")) return;
-
-        typingTimer = setInterval(() => {
-            output.textContent += descriptionText.charAt(character);
-            character++;
-
-            if (character >= descriptionText.length) {
-                clearInterval(typingTimer);
-                cursor.style.display = "none";
-            }
-        }, 19);
-    }, 350);
-}
-
-function closeProduct() {
-    productDetail.classList.remove("open");
-    productDetail.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    clearInterval(typingTimer);
-}
-
-productDetail.addEventListener("click", event => {
-    if (event.target === productDetail) closeProduct();
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && productDetail.classList.contains("open")) {
-        closeProduct();
+const products = [
+    {
+        title: "Z.E.N.O.X Locomotion",
+        category: "VR Development",
+        subtitle: "A Gorilla Tag physics locomotion kit designed for VR game development.",
+        description: "Z.E.N.O.X is a Gorilla Tag physics locomotion kit. It is designed to help developers create physics-based VR movement experiences with a focus on responsive and customizable locomotion.",
+        image: "./Zenox_Logo.png",
+        previews: [
+            "./LocoPreview1.png",
+            "./LocoPreview2.png",
+            "./LocoPreview3.png",
+            "./LocoPreview4.png"
+        ]
+    },
+    {
+        title: "Z.E.N.O.X Game Protection",
+        category: "Game Protection",
+        subtitle: "Protection for your game and its files.",
+        description: "Protection against players attempting to modify game files or cheat. Z.E.N.O.X Game Protection is designed to help developers protect their projects.",
+        image: "./Zenox_Protection.png",
+        previews: [
+            "./Zenox_Protection.png"
+        ]
+    },
+    {
+        title: "Z.E.N.O.X Optimization",
+        category: "Quest Optimization",
+        subtitle: "Advanced optimization for Quest headsets.",
+        description: "Very advanced optimization designed for all Quest headsets, brought to you by Z.E.N.O.X. Improve your project's performance with optimization tools designed for VR development.",
+        image: "./ZenoxOptimization.png",
+        previews: [
+            "./ZenoxOptimization.png"
+        ]
     }
-});
-
-/* DETAIL TABS */
-
-const detailTabs = document.querySelectorAll(".detail-tab");
-
-function switchTab(tabId) {
-    document.querySelectorAll(".detail-tab").forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.tab === tabId);
-    });
-
-    document.querySelectorAll(".tab-content").forEach(content => {
-        content.classList.toggle("active", content.id === tabId);
-    });
-
-    // Stop typing while the user is looking at payment methods.
-    if (tabId === "paymentTab") {
-        clearInterval(typingTimer);
-        document.getElementById("typingCursor").style.display = "none";
-    }
-}
-
-detailTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        switchTab(tab.dataset.tab);
-    });
-});
-
-/* PREVIEW GALLERY */
-
-const previewImages = [
-    "LocoPreview1.png",
-    "LocoPreview2.png",
-    "LocoPreview3.png",
-    "LocoPreview4.png"
 ];
 
-function changePreview(index) {
-    if (index < 0 || index >= previewImages.length) return;
-
-    const mainImage = document.getElementById("mainPreview");
-    const label = document.getElementById("previewLabel");
-    const thumbnails = document.querySelectorAll(".preview-thumb");
-
-    mainImage.classList.add("changing");
-
-    setTimeout(() => {
-        mainImage.src = previewImages[index];
-        label.textContent = `PREVIEW 0${index + 1} / 04`;
-        mainImage.classList.remove("changing");
-    }, 180);
-
-    thumbnails.forEach((thumbnail, thumbnailIndex) => {
-        thumbnail.classList.toggle("active", thumbnailIndex === index);
-    });
-}
-
-/* CAROUSEL */
+/* 360 DEGREE PRODUCT CAROUSEL */
 
 const stage = document.getElementById("carouselStage");
-const counter = document.getElementById("carouselCounter");
-const previousButton = document.getElementById("previousProduct");
-const nextButton = document.getElementById("nextProduct");
+const container = document.getElementById("carouselContainer");
+const cards = [...document.querySelectorAll(".product-card")];
 
-const allCards = Array.from(document.querySelectorAll(".product-card"));
-
-let visibleCards = [...allCards];
-let activeIndex = 0;
-let wheelLocked = false;
-let dragStart = null;
-
-function getRadius() {
-    if (window.innerWidth <= 600) return 220;
-    if (window.innerWidth <= 850) return 280;
-    return 380;
-}
+let currentRotation = 0;
+let activeFilter = "all";
+let visibleCards = [...cards];
+let dragging = false;
+let dragStartX = 0;
+let dragStartRotation = 0;
 
 function updateCarousel() {
     const total = visibleCards.length;
 
-    if (!total) {
-        counter.textContent = "00 / 00";
+    if (total === 0) {
+        document.getElementById("carouselCounter").textContent = "00 / 00";
         return;
     }
 
-    activeIndex = ((activeIndex % total) + total) % total;
-
-    const radius = getRadius();
+    const radius = total === 1 ? 0 : Math.min(340, 190 + total * 48);
 
     visibleCards.forEach((card, index) => {
-        let offset = index - activeIndex;
+        const angle = (index / total) * Math.PI * 2 + currentRotation;
+        const x = Math.sin(angle) * radius;
+        const z = Math.cos(angle) * radius;
+        const depth = (z + radius) / (radius * 2 || 1);
+        const scale = .72 + depth * .28;
+        const opacity = .35 + depth * .65;
 
-        if (offset > total / 2) offset -= total;
-        if (offset < -total / 2) offset += total;
-
-        const angle = offset * 48;
-        const radians = angle * Math.PI / 180;
-
-        const x = Math.sin(radians) * radius;
-        const z = (Math.cos(radians) - 1) * 240;
-
-        const scale = Math.max(0.66, 1 - Math.abs(offset) * 0.13);
-        const opacity = Math.max(0.25, 1 - Math.abs(offset) * 0.32);
-        const rotate = -angle * 0.48;
-
-        card.style.transform = `
-            translate(-50%, -50%)
-            translate3d(${x}px, 0px, ${z}px)
-            rotateY(${rotate}deg)
-            scale(${scale})
-        `;
+        card.style.transform =
+            `translate(-50%, -50%) translate3d(${x}px, 0px, ${z}px) scale(${scale})`;
 
         card.style.opacity = opacity;
-        card.style.filter = `brightness(${Math.max(0.48, 1 - Math.abs(offset) * 0.22)})`;
-        card.style.zIndex = String(100 - Math.abs(offset));
-        card.classList.toggle("is-active", offset === 0);
-        card.style.pointerEvents = Math.abs(offset) <= 1 ? "auto" : "none";
+        card.style.filter = `brightness(${.55 + depth * .45})`;
+        card.style.zIndex = Math.round(depth * 100);
+        card.style.pointerEvents = depth > .3 ? "auto" : "none";
     });
 
-    counter.textContent =
-        `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    const centered = ((Math.round(-currentRotation / (Math.PI * 2) * total) % total) + total) % total;
+
+    document.getElementById("carouselCounter").textContent =
+        String(centered + 1).padStart(2, "0") + " / " +
+        String(total).padStart(2, "0");
 }
 
-function nextProduct() {
-    if (visibleCards.length < 2) return;
-    activeIndex = (activeIndex + 1) % visibleCards.length;
+function rotateCarousel(direction) {
+    if (!visibleCards.length) return;
+    currentRotation += direction * (Math.PI * 2 / visibleCards.length);
     updateCarousel();
 }
 
-function previousProduct() {
-    if (visibleCards.length < 2) return;
-    activeIndex = (activeIndex - 1 + visibleCards.length) % visibleCards.length;
+function applyFilter(filter) {
+    activeFilter = filter;
+    visibleCards = cards.filter(card =>
+        filter === "all" || card.dataset.category === filter
+    );
+
+    cards.forEach(card => {
+        card.style.display = visibleCards.includes(card) ? "block" : "none";
+    });
+
+    currentRotation = 0;
     updateCarousel();
 }
 
-nextButton.addEventListener("click", nextProduct);
-previousButton.addEventListener("click", previousProduct);
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        applyFilter(button.dataset.filter);
+    });
+});
 
-stage.addEventListener("wheel", event => {
-    if (visibleCards.length < 2) return;
-
+container.addEventListener("wheel", event => {
     event.preventDefault();
-
-    if (wheelLocked) return;
-    wheelLocked = true;
-
-    if (event.deltaY > 0 || event.deltaX > 0) nextProduct();
-    else previousProduct();
-
-    setTimeout(() => wheelLocked = false, 650);
+    rotateCarousel(event.deltaY > 0 ? 1 : -1);
 }, { passive: false });
 
-stage.addEventListener("pointerdown", event => {
-    dragStart = { x: event.clientX };
+container.addEventListener("pointerdown", event => {
+    dragging = true;
+    dragStartX = event.clientX;
+    dragStartRotation = currentRotation;
+    container.setPointerCapture(event.pointerId);
 });
 
-stage.addEventListener("pointerup", event => {
-    if (!dragStart) return;
+container.addEventListener("pointermove", event => {
+    if (!dragging) return;
 
-    const difference = event.clientX - dragStart.x;
-
-    if (Math.abs(difference) > 45) {
-        difference < 0 ? nextProduct() : previousProduct();
-    }
-
-    dragStart = null;
+    const difference = event.clientX - dragStartX;
+    currentRotation = dragStartRotation + difference * .008;
+    updateCarousel();
 });
 
-stage.addEventListener("pointercancel", () => dragStart = null);
+container.addEventListener("pointerup", () => dragging = false);
+container.addEventListener("pointercancel", () => dragging = false);
 
 document.addEventListener("keydown", event => {
-    if (productDetail.classList.contains("open")) return;
+    if (document.getElementById("detailOverlay").classList.contains("open")) {
+        if (event.key === "Escape") closeProduct();
+        return;
+    }
 
-    if (event.key === "ArrowRight") nextProduct();
-    if (event.key === "ArrowLeft") previousProduct();
+    if (event.key === "ArrowRight") rotateCarousel(1);
+    if (event.key === "ArrowLeft") rotateCarousel(-1);
 });
-
-/* FILTERS */
-
-const filterButtons = document.querySelectorAll(".filter");
-
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        filterButtons.forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-
-        const selected = button.dataset.filter;
-
-        visibleCards = allCards.filter(card => {
-            return selected === "all" || card.dataset.category === selected;
-        });
-
-        allCards.forEach(card => {
-            card.style.display = visibleCards.includes(card) ? "block" : "none";
-        });
-
-        activeIndex = 0;
-        updateCarousel();
-    });
-});
-
-window.addEventListener("resize", updateCarousel);
 
 updateCarousel();
+
+/* PRODUCT DETAIL */
+
+function openProduct(index, event) {
+    if (event) event.stopPropagation();
+
+    const product = products[index];
+
+    document.getElementById("detailTitle").textContent = product.title;
+    document.getElementById("detailCategory").textContent = product.category;
+    document.getElementById("detailSubtitle").textContent = product.subtitle;
+    document.getElementById("detailDescription").textContent = product.description;
+
+    const mainPreview = document.getElementById("mainPreview");
+    mainPreview.src = product.previews[0];
+
+    const thumbnailRow = document.getElementById("thumbnailRow");
+    thumbnailRow.innerHTML = "";
+
+    product.previews.forEach((src, i) => {
+        const thumbnail = document.createElement("button");
+        thumbnail.className = "thumbnail" + (i === 0 ? " active" : "");
+        thumbnail.innerHTML = `<img src="${src}" alt="Preview ${i + 1}">`;
+
+        thumbnail.onclick = () => {
+            mainPreview.src = src;
+            document.querySelectorAll(".thumbnail").forEach(t => t.classList.remove("active"));
+            thumbnail.classList.add("active");
+        };
+
+        thumbnailRow.appendChild(thumbnail);
+    });
+
+    switchTab("about");
+
+    const overlay = document.getElementById("detailOverlay");
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProduct() {
+    document.getElementById("detailOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+function overlayClick(event) {
+    if (event.target.id === "detailOverlay") {
+        closeProduct();
+    }
+}
+
+function switchTab(tab) {
+    const about = tab === "about";
+
+    document.getElementById("aboutTab").classList.toggle("active", about);
+    document.getElementById("paymentTab").classList.toggle("active", !about);
+
+    document.getElementById("aboutContent").classList.toggle("active", about);
+    document.getElementById("paymentContent").classList.toggle("active", !about);
+}
+
+/* TOAST */
+
+let toastTimeout;
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimeout);
+
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
 </script>
 
 </body>
