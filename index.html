@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XenonShop – Tools for VR developers</title>
+<meta name="description" content="Z.E.N.O.X Locomotion, Game Protection and Optimization. Digital tools for VR developers, delivered through Discord.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#07110b; --ink-2:#0b1a11; --panel:#0f2016; --panel-2:#142a1d;
+  --line:#1f3a2a; --line-2:#2b5039;
+  --text:#e8f4ec; --mute:#86a392; --faint:#587364;
+  --g:#4cf08f; --g-2:#1fb862; --g-deep:#0f7a40;
+  --paper:#e7f0ea; --paper-ink:#0c1f14; --paper-mute:#4c6657; --paper-line:#c4d6ca;
+  --danger:#ff7b7b;
+  --display:"Oxanium","Arial Narrow",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--ink);color:var(--text);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.01em}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:8px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--g);color:#04170b}
+.btn-primary:hover{background:#7bffb0;transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{border-color:var(--line-2);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--g);color:var(--g)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn-discord{background:#5865f2;color:#fff}
+.btn-discord:hover{background:#6f7bff;transform:translateY(-2px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;height:68px;z-index:50;background:rgba(7,17,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;object-fit:contain}
+.nav-links{display:flex;gap:26px;margin-left:12px}
+.nav-links a{color:var(--mute);font-weight:600;font-size:15px;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-end{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--panel);font-weight:700;font-size:14px;transition:border-color .15s}
+.icon-btn:hover{border-color:var(--g)}
+.icon-btn img{width:19px;height:19px;object-fit:contain}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--g);color:#04170b;font-size:12px;font-weight:800;display:grid;place-items:center}
+
+/* hero */
+.hero{position:relative;padding:132px 0 84px;background:
+  radial-gradient(circle at 1px 1px,rgba(76,240,143,.13) 1px,transparent 0) 0 0/28px 28px,
+  radial-gradient(ellipse 60% 70% at 78% 40%,rgba(31,184,98,.17),transparent 70%),var(--ink);
+  border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,68px);font-weight:800;max-width:11.5em}
+.hero-copy p{margin-top:22px;color:var(--mute);font-size:18px;max-width:30em}
+.hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-note{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap;color:var(--faint);font-size:14px}
+.hero-note b{color:var(--text);font-weight:600}
+
+.player{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(76,240,143,.06)}
+.player video{width:100%;height:100%;object-fit:cover}
+.player-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .2s}
+.player:hover .player-bar,.player:focus-within .player-bar,.player.paused .player-bar{opacity:1}
+.pbtn{height:36px;padding:0 14px;border-radius:7px;border:1px solid rgba(255,255,255,.22);background:rgba(7,17,11,.7);font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
+.pbtn:hover{border-color:var(--g);color:var(--g)}
+.player-tag{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:6px;background:rgba(7,17,11,.78);border:1px solid var(--line-2);font-size:13px;font-weight:600}
+
+/* sections */
+section{position:relative}
+.block{padding:96px 0}
+.head{max-width:620px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,3.8vw,46px);font-weight:800}
+.head p{margin-top:14px;color:var(--mute);font-size:17px}
+
+/* product rows */
+.products{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:30px;align-items:center;padding:20px 28px 20px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,var(--panel),var(--ink-2));transition:border-color .2s}
+.row:hover{border-color:var(--line-2)}
+.plate{position:relative;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 38%,#17301f,#08140c 75%);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.plate img{width:74%;height:auto;max-height:62%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.plate span{font-family:var(--display);font-weight:700;font-size:clamp(12px,1.5vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.plate.sm{width:100%}
+.row h3{font-size:26px;font-weight:700}
+.row .kind{color:var(--g);font-weight:600;font-size:14px;margin-bottom:6px}
+.row p{margin-top:10px;color:var(--mute);max-width:36em}
+.row ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.row li{padding:4px 11px;border-radius:20px;border:1px solid var(--line);font-size:13px;color:#b7cdbf}
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.price{font-family:var(--display);font-size:34px;font-weight:800;line-height:1}
+.price small{font-size:13px;font-weight:600;color:var(--mute);margin-left:5px}
+.buy .btn{min-width:150px}
+
+/* locomotion showcase */
+.show{background:var(--ink-2);border-block:1px solid var(--line)}
+.show-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.shots button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;position:relative;aspect-ratio:16/9;transition:border-color .2s,transform .2s}
+.shots button:hover{border-color:var(--g);transform:translateY(-3px)}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots .s1{grid-column:span 6;aspect-ratio:2/1}
+.shots .s2,.shots .s3,.shots .s4{grid-column:span 2;aspect-ratio:4/3}
+.feat{columns:2;column-gap:28px;list-style:none;margin-top:26px}
+.feat li{break-inside:avoid;padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15px;color:#cfe2d6}
+.feat li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(-45deg)}
+.spec{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.spec b{display:block;color:var(--text);font-family:var(--display);font-size:20px}
+
+/* how buying works – light band */
+.paper{background:var(--paper);color:var(--paper-ink)}
+.paper .head p{color:var(--paper-mute)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.steps{list-style:none;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--paper-line)}
+.steps li:last-child{border-bottom:1px solid var(--paper-line)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--paper-ink);color:var(--g);font-family:var(--display);font-weight:800;display:grid;place-items:center}
+.steps h3{font-size:19px;font-weight:700}
+.steps p{margin-top:4px;color:var(--paper-mute);font-size:15px}
+.steps code{background:#d3e3d9;padding:1px 7px;border-radius:5px;font-size:14px;font-weight:600}
+.cards-art{position:relative;height:540px}
+.cards-art img{position:absolute;filter:drop-shadow(0 24px 22px rgba(10,30,18,.35));transition:transform .3s}
+.cards-art .c-steam{width:56%;left:0;top:0;transform:rotate(-5deg)}
+.cards-art .c-visa{width:56%;right:0;bottom:0;transform:rotate(4deg)}
+.cards-art .c-steam:hover{transform:rotate(-2deg) translateY(-8px)}
+.cards-art .c-visa:hover{transform:rotate(1deg) translateY(-8px)}
+.nodirect{margin-top:30px;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px dashed #8fae9c;border-radius:10px;font-size:14px;color:var(--paper-mute)}
+.nodirect img{width:22px;height:22px;object-fit:contain;filter:brightness(.4)}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.why > div{padding:34px 32px 6px 0}
+.why > div + div{padding-left:32px;border-left:1px solid var(--line)}
+.why img,.why svg{width:40px;height:40px;object-fit:contain;margin-bottom:20px}
+.why h3{font-size:21px}
+.why p{margin-top:10px;color:var(--mute);font-size:15px}
+
+/* track + faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.track-form{display:grid;gap:14px;max-width:440px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600;color:#c4d8cb}
+.in{width:100%;padding:13px 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--ink-2);font-size:15px;outline:none}
+.in:focus{border-color:var(--g)}
+.track-out{margin-top:24px;max-width:440px}
+.status{padding:18px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel)}
+.status h4{font-size:19px}
+.status .meta{color:var(--mute);font-size:14px;margin-top:4px}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0}
+.pipe i{display:block;height:5px;border-radius:3px;background:var(--line-2)}
+.pipe i.on{background:var(--g)}
+.pipe-l{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--mute);margin-top:-8px;margin-bottom:6px}
+.dl{display:grid;gap:8px;margin-top:14px}
+.dl a{display:flex;justify-content:space-between;padding:11px 14px;border-radius:8px;background:var(--g);color:#04170b;font-weight:700;font-size:14px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;position:relative;font-weight:700;font-size:17px;font-family:var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;color:var(--g);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--mute);font-size:15px;max-width:36em}
+
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,7,4,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;overflow-y:auto}
+.ov.open{opacity:1;visibility:visible}
+.modal{width:min(1040px,100%);margin:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:16px;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(16px);transition:transform .25s}
+.ov.open .modal{transform:none}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;border-radius:8px;border:1px solid var(--line-2);background:var(--ink-2);font-size:20px;line-height:1}
+.x:hover{border-color:var(--g);color:var(--g)}
+.detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.d-media{padding:28px;border-right:1px solid var(--line)}
+.stage{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:#000;overflow:hidden;display:grid;place-items:center}
+.stage img,.stage video{width:100%;height:100%;object-fit:contain}
+.stage .plate{width:min(60%,300px);border:none;background:none}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:72px;aspect-ratio:16/10;border-radius:7px;border:1px solid var(--line);background:#000;overflow:hidden;opacity:.6;padding:0;position:relative;transition:opacity .15s,border-color .15s}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--g)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .tplate{display:grid;place-items:center;height:100%;background:var(--ink-2)}
+.thumbs .tplate img{width:60%;height:auto;object-fit:contain}
+.thumbs .tplay{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;background:rgba(0,0,0,.35);color:#fff}
+.d-info{padding:56px 34px 30px}
+.d-info .kind{color:var(--g);font-weight:600;font-size:14px}
+.d-info h2{font-size:32px;margin-top:6px;font-weight:800}
+.d-price{font-family:var(--display);font-size:28px;font-weight:800;margin-top:12px}
+.d-price small{font-size:13px;color:var(--mute);font-weight:600;margin-left:5px}
+.tabs{display:flex;gap:22px;margin-top:22px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:0 0 11px;color:var(--mute);font-weight:700;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--g);border-color:var(--g)}
+.tp{display:none;padding-top:18px;font-size:15px;color:#bcd2c4}
+.tp.on{display:block}
+.tp ul{list-style:none;margin-top:14px;display:grid;gap:7px}
+.tp li{padding-left:22px;position:relative;font-size:14px}
+.tp li::before{content:"";position:absolute;left:1px;top:6px;width:10px;height:6px;border-left:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(-45deg)}
+.d-info .btn{width:100%;margin-top:24px}
+.pay-card{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line-2);border-radius:10px;margin-top:12px;background:var(--ink-2)}
+.pay-card img{width:78px;height:auto;flex:none}
+.pay-card.off{opacity:.55;border-style:dashed}
+.pay-card.off img{width:30px;margin:0 24px}
+.pay-card b{display:block;color:var(--text);font-size:15px}
+.pay-card span{font-size:13px;color:var(--mute)}
+
+/* cart */
+.drawer-wrap{position:fixed;inset:0;z-index:90;background:rgba(2,7,4,.7);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.drawer-wrap.open{opacity:1;visibility:visible}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--ink-2);border-left:1px solid var(--line-2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.drawer-wrap.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}
+.dh .x{position:static}
+.dl-items{flex:1;overflow-y:auto;padding:18px 24px}
+.empty{text-align:center;padding:60px 10px;color:var(--mute)}
+.empty img{width:54px;margin:0 auto 16px;opacity:.7}
+.empty h3{color:var(--text);font-size:20px;margin-bottom:6px}
+.ci{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci h3{font-size:16px}
+.ci .p{color:var(--g);font-weight:700;margin-top:2px;font-size:15px}
+.ci .act{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.qty{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:7px}
+.qty button{width:30px;height:30px;background:none;border:0;font-size:17px;color:var(--g)}
+.qty span{min-width:26px;text-align:center;font-weight:700;font-size:14px}
+.rm{background:none;border:0;color:var(--danger);font-size:13px;font-weight:600}
+.df{padding:20px 24px 24px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.tot strong{font-family:var(--display);font-size:28px;color:var(--g)}
+.df p{margin:10px 0 16px;color:var(--mute);font-size:13px}
+.df .btn{width:100%}
+
+/* checkout */
+.co{width:min(520px,100%);padding:30px}
+.co h2{font-size:26px;padding-right:40px}
+.co .lead{color:var(--mute);margin:8px 0 20px;font-size:15px}
+.co form{display:grid;gap:14px}
+.hint{font-size:12.5px;color:var(--faint);font-weight:400}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-radius:9px;background:var(--ink-2);border:1px solid var(--line)}
+.sum strong{font-family:var(--display);font-size:24px;color:var(--g)}
+.warn{padding:12px 14px;border-radius:9px;border:1px solid rgba(255,196,92,.35);background:rgba(255,196,92,.06);color:#e9d3a3;font-size:13px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.done{display:none}
+.done.show{display:block}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:14px 16px;border:1px dashed var(--g);border-radius:10px;background:var(--ink-2)}
+.code strong{font-family:var(--display);font-size:26px;letter-spacing:.06em;color:var(--g)}
+.code button{padding:7px 13px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel);font-weight:700;font-size:13px}
+.done ol{padding-left:20px;display:grid;gap:8px;margin-bottom:22px;color:#c4d8cb;font-size:15px}
+.done code{background:var(--ink-2);border:1px solid var(--line);padding:1px 7px;border-radius:5px;font-size:13.5px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:200;padding:13px 20px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line-2);font-weight:600;font-size:14px;opacity:0;transition:.28s;max-width:90vw}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:940px){
+  .hero .wrap,.show-grid,.how,.two{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:110px}
+  .row{grid-template-columns:150px minmax(0,1fr);padding:18px}
+  .buy{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  .detail{grid-template-columns:1fr}
+  .d-media{border-right:0;border-bottom:1px solid var(--line)}
+  .d-info{padding:28px 24px}
+  .why{grid-template-columns:1fr}
+  .why > div,.why > div + div{padding:28px 0 8px;border-left:0}
+  .why > div + div{border-top:1px solid var(--line)}
+  .cards-art{height:440px}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 36px)}
+  .nav-links{display:none}
+  .nav .wrap{gap:12px}
+  .icon-btn .lbl{display:none}
+  .block{padding:68px 0}
+  .row{grid-template-columns:1fr}
+  .plate.row-plate{max-width:160px}
+  .feat{columns:1}
+  .cards-art{height:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="">XenonShop</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#buying">How buying works</a>
+      <a href="#track">Track order</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-end">
+      <a class="icon-btn" href="https://discord.gg/xqMFu6vAwU" target="_blank" rel="noopener"><img src="assets/discord.png" alt=""><span class="lbl">Discord</span></a>
+      <button class="icon-btn" id="openCart" aria-label="Open cart"><img src="assets/cart.png" alt=""><span class="lbl">Cart</span><span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Movement, protection and performance tools for VR games.</h1>
+      <p>Z.E.N.O.X builds Unity packages for Gorilla Tag–style physics locomotion, anti-tamper protection and Quest optimization. Buy here, finish payment in Discord, download when staff confirm.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#products">Browse products</a>
+        <a class="btn btn-ghost" href="#buying">How buying works</a>
+      </div>
+      <div class="hero-note"><span><b>3</b> products</span><span><b>CAD</b> pricing</span><span><b>Steam and Visa</b> gift cards</span></div>
+    </div>
+
+    <div class="player paused" id="player">
+      <video id="trailer" poster="assets/poster.jpg" muted loop playsinline preload="metadata">
+        <source src="assets/preview.mp4" type="video/mp4">
+      </video>
+      <span class="player-tag">Locomotion trailer</span>
+      <div class="player-bar">
+        <button class="pbtn" id="pPlay" type="button">Play</button>
+        <button class="pbtn" id="pSound" type="button">Sound off</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="products">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we sell</h2>
+      <p>Every product is a digital download. Prices are in Canadian dollars.</p>
+    </div>
+    <div class="products" id="productList"></div>
+  </div>
+</section>
+
+<section class="block show" id="locomotion">
+  <div class="wrap show-grid">
+    <div class="shots" id="shots"></div>
+    <div>
+      <div class="head" style="margin-bottom:0">
+        <h2>Inside Z.E.N.O.X Locomotion</h2>
+        <p>Screenshots from the Locomotion demo scene. Click one to open the gallery.</p>
+      </div>
+      <ul class="feat" id="featList"></ul>
+      <div class="spec">
+        <div><b>Unity 6+</b>Required version</div>
+        <div><b>0.1</b>Current release</div>
+        <div><b>Fusion</b>Networking</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block paper" id="buying">
+  <div class="wrap how">
+    <div>
+      <div class="head" style="margin-bottom:22px">
+        <h2>Pay with a gift card, through Discord</h2>
+        <p>We take Canadian Steam and Visa gift cards. A staff member checks every payment by hand before anything is released.</p>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Create your order</h3><p>Add products to your cart, then enter your email and Discord username. You get an order number.</p></div></li>
+        <li><div><h3>Claim it in Discord</h3><p>Join the server and run <code>/claim</code> with your order number. The bot opens a private ticket for you and staff.</p></div></li>
+        <li><div><h3>Send payment in the ticket</h3><p>Staff tell you how to submit your gift card and mark the order paid once it checks out.</p></div></li>
+        <li><div><h3>Download</h3><p>The bot sends your download link. You can also get it from Track order below.</p></div></li>
+      </ol>
+      <div class="nodirect"><img src="assets/locked.png" alt=""><span>Direct card payment isn't available right now.</span></div>
+    </div>
+    <div class="cards-art" aria-hidden="true">
+      <img class="c-steam" src="assets/cards-steam.png" alt="" loading="lazy">
+      <img class="c-visa" src="assets/cards-visa.png" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><h2>Why XenonShop</h2></div>
+    <div class="why">
+      <div><img src="assets/quality.png" alt=""><h3>Quality products</h3><p>We focus on products with useful features and a polished experience.</p></div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#4cf08f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 11 5 20l9 9M26 11l9 9-9 9M22 7l-4 26"/></svg>
+        <h3>Built for developers</h3><p>Tools and resources designed to help developers build and improve their projects.</p></div>
+      <div><img src="assets/improving.png" alt=""><h3>Always improving</h3><p>We aim to keep improving our products and bringing new ideas to the shop.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block show" id="track">
+  <div class="wrap two">
+    <div>
+      <div class="head" style="margin-bottom:26px"><h2>Track an order</h2><p>Enter the order number you got at checkout and the email you used.</p></div>
+      <form class="track-form" id="trackForm">
+        <label class="f">Order number<input class="in" name="orderNumber" placeholder="XEN-ABC123" required maxlength="20" autocomplete="off"></label>
+        <label class="f">Email<input class="in" name="email" type="email" placeholder="you@example.com" required maxlength="160" autocomplete="email"></label>
+        <button class="btn btn-primary" type="submit" id="trackBtn">Check status</button>
+      </form>
+      <div class="track-out" id="trackOut" aria-live="polite"></div>
+    </div>
+    <div id="faq">
+      <div class="head" style="margin-bottom:22px"><h2>Questions</h2></div>
+      <details><summary>Which gift cards work?</summary><p>Steam and Visa gift cards. Staff confirm the value in your Discord ticket.</p></details>
+      <details><summary>Should I type my gift card code on this site?</summary><p>No. The site never asks for card codes. Only send payment details inside your private Discord ticket, to staff.</p></details>
+      <details><summary>When do I get my download?</summary><p>After staff verify payment and mark the order paid, the bot delivers your link in Discord. It also appears under Track order.</p></details>
+      <details><summary>Why can't I pay by card?</summary><p>Direct card payment isn't set up yet. Gift cards are the only option for now.</p></details>
+      <details><summary>Something went wrong with my order</summary><p>Message staff in the Discord with your order number, or reply in your ticket if you already opened one.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="">XenonShop</a>
+    <span>© 2026 XenonShop. Powered by Z.E.N.O.X.</span>
+    <a href="https://discord.gg/xqMFu6vAwU" target="_blank" rel="noopener">Join the Discord</a>
+  </div>
+</footer>
+
+<!-- product detail -->
+<div class="ov" id="detailOv" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="modal">
+    <button class="x" data-close="detailOv" aria-label="Close">×</button>
+    <div class="detail">
+      <div class="d-media"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs"></div></div>
+      <div class="d-info">
+        <div class="kind" id="dKind"></div>
+        <h2 id="dTitle"></h2>
+        <div class="d-price" id="dPrice"></div>
+        <div class="tabs"><button class="on" data-tab="tAbout">About</button><button data-tab="tPay">Payment</button></div>
+        <div class="tp on" id="tAbout"><p id="dDesc"></p><ul id="dList"></ul></div>
+        <div class="tp" id="tPay">
+          <div class="pay-card"><img src="assets/giftcards.png" alt=""><div><b>Steam and Visa gift cards</b><span>Verified by staff in your Discord ticket.</span></div></div>
+          <div class="pay-card off"><img src="assets/locked.png" alt=""><div><b>Direct card payment</b><span>Not available right now.</span></div></div>
+        </div>
+        <button class="btn btn-primary" id="dAdd">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- cart -->
+<div class="drawer-wrap" id="cartOv">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Cart">
+    <div class="dh"><h2>Your cart</h2><button class="x" data-close="cartOv" aria-label="Close cart">×</button></div>
+    <div class="dl-items" id="cartItems"></div>
+    <div class="df">
+      <div class="tot"><span>Total (CAD)</span><strong id="cartTotal">CA$0.00</strong></div>
+      <p>You pay with a Steam or Visa gift card in Discord. Nothing is charged on this site.</p>
+      <button class="btn btn-primary" id="toCheckout">Create order</button>
+    </div>
+  </aside>
+</div>
+
+<!-- checkout -->
+<div class="ov" id="coOv" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal co">
+    <button class="x" data-close="coOv" aria-label="Close">×</button>
+    <div id="coForm">
+      <h2 id="coTitle">Create your order</h2>
+      <p class="lead">This reserves your order number. You pay afterwards in Discord.</p>
+      <form id="orderForm" novalidate>
+        <label class="f">Email<input class="in" name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="f">Discord username<input class="in" name="discord" maxlength="40" placeholder="your_username" required><span class="hint">Your username, not your display name. The bot checks it when you run /claim.</span></label>
+        <label class="f">Gift card type
+          <select class="in" name="giftCardType"><option>Steam</option><option>Visa</option></select></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="sum"><span>Total (CAD)</span><strong id="coTotal">CA$0.00</strong></div>
+        <div class="warn">Never enter a gift card code on this site. You send payment details only to staff, inside your private Discord ticket.</div>
+        <button class="btn btn-primary" id="coSubmit" type="submit">Create order</button>
+      </form>
+    </div>
+    <div class="done" id="coDone">
+      <h2>Order created</h2>
+      <p class="lead" id="coMsg"></p>
+      <div class="code"><strong id="coCode">XEN-000000</strong><button type="button" id="copyCode">Copy</button></div>
+      <ol>
+        <li>Join the Discord server.</li>
+        <li>Run <code id="claimCmd">/claim</code> in any channel.</li>
+        <li>Follow staff instructions in your private ticket.</li>
+      </ol>
+      <a class="btn btn-discord" style="width:100%" href="https://discord.gg/xqMFu6vAwU" target="_blank" rel="noopener">Open Discord</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Product catalog. Prices are re-synced from /api/products when the server is running.
+   The server is the only authority on price; these values are for display. */
+const LOCO_FEATURES = [
+  "Working backpack system","Fully compatible with Fusion","Working server manager","Working finger physics",
+  "Mining system","Selling system","Gun system","Physics based, networked grabbables",
+  "High quality swimming","Climbable surfaces","Size mechanic","Custom gravity mechanic"
+];
+const PRODUCTS = [
+  { id:"locomotion", price:25, title:"Z.E.N.O.X Locomotion", kind:"VR development", label:"Locomotion",
+    short:"A Gorilla Tag physics locomotion kit for VR game development.",
+    desc:"A physics-based locomotion kit for VR games. It gives you responsive, customizable movement, plus the systems most Gorilla Tag–style games need around it. Requires Unity 6 or above.",
+    tags:["Fusion ready","Unity 6+"], features:LOCO_FEATURES,
+    shots:["assets/loco1.webp","assets/loco2.webp","assets/loco3.webp","assets/loco4.webp"], video:true },
+  { id:"protection", price:15, title:"Z.E.N.O.X Game Protection", kind:"Game protection", label:"Protection",
+    short:"Protection against players modifying game files or cheating.",
+    desc:"Z.E.N.O.X Game Protection helps developers protect their projects from players who try to modify game files or cheat.",
+    tags:["Digital download"], features:["Guards against modified game files","Helps stop cheating","Made by Z.E.N.O.X"], shots:[] },
+  { id:"optimization", price:10, title:"Z.E.N.O.X Optimization", kind:"Quest optimization", label:"Optimization",
+    short:"Advanced optimization for all Quest headsets.",
+    desc:"Very advanced optimization designed for all Quest headsets. Improve your project's performance with tools built for VR development.",
+    tags:["All Quest headsets"], features:["Works with all Quest headsets","Performance tools for VR projects","Made by Z.E.N.O.X"], shots:[] }
+];
+
+const $ = id => document.getElementById(id);
+const money = n => "CA$" + Number(n).toFixed(2);
+const byId = id => PRODUCTS.find(p => p.id === id);
+const plate = (p, cls="") => `<div class="plate ${cls}"><img src="assets/logo.png" alt=""><span>${p.label}</span></div>`;
+
+/* ---------- toast + overlays ---------- */
+let tt;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),3200); }
+function openOv(id){ $(id).classList.add("open"); document.body.style.overflow="hidden"; }
+function closeOv(id){ $(id).classList.remove("open"); if(id==="detailOv") stopStageVideo(); if(!document.querySelector(".ov.open,.drawer-wrap.open")) document.body.style.overflow=""; }
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeOv(b.dataset.close)));
+["detailOv","cartOv","coOv"].forEach(id=>$(id).addEventListener("mousedown",e=>{ if(e.target.id===id) closeOv(id); }));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") ["coOv","detailOv","cartOv"].forEach(id=>{ if($(id).classList.contains("open")) closeOv(id); }); });
+
+/* ---------- product list ---------- */
+function renderProducts(){
+  $("productList").innerHTML = PRODUCTS.map((p,i)=>`
+    <article class="row">
+      ${plate(p,"row-plate")}
+      <div>
+        <div class="kind">${p.kind}</div>
+        <h3>${p.title}</h3>
+        <p>${p.short}</p>
+        <ul>${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
+      </div>
+      <div class="buy">
+        <div class="price">${money(p.price)}<small>CAD</small></div>
+        <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
+        <button class="btn btn-ghost" data-view="${i}">Details</button>
+      </div>
+    </article>`).join("");
+}
+$("productList").addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"), v=e.target.closest("[data-view]");
+  if(a) addToCart(a.dataset.add);
+  if(v) openProduct(Number(v.dataset.view));
+});
+
+/* ---------- showcase ---------- */
+const loco = PRODUCTS[0];
+$("featList").innerHTML = loco.features.map(f=>`<li>${f}</li>`).join("");
+$("shots").innerHTML = loco.shots.map((s,i)=>`<button type="button" class="s${i+1}" data-shot="${i}" aria-label="Open screenshot ${i+1}"><img src="${s}" alt="Locomotion starter scene, view ${i+1}" loading="lazy"></button>`).join("");
+$("shots").addEventListener("click",e=>{ const b=e.target.closest("[data-shot]"); if(b){ openProduct(0); showMedia(Number(b.dataset.shot)+1); } });
+
+/* ---------- detail modal ---------- */
+let cur = 0, media = [];
+function stopStageVideo(){ const v=$("stage").querySelector("video"); if(v) v.pause(); }
+function showMedia(i){
+  const m = media[i]; if(!m) return;
+  const st = $("stage");
+  if(m.t==="plate") st.innerHTML = plate(PRODUCTS[cur]);
+  else if(m.t==="img") st.innerHTML = `<img src="${m.src}" alt="">`;
+  else st.innerHTML = `<video src="assets/preview.mp4" poster="assets/poster.jpg" controls playsinline autoplay></video>`;
+  document.querySelectorAll("#thumbs button").forEach((b,k)=>b.classList.toggle("on",k===i));
+}
+function openProduct(i){
+  const p = PRODUCTS[i]; cur = i;
+  media = [{t:"plate"}, ...p.shots.map(s=>({t:"img",src:s})), ...(p.video?[{t:"video"}]:[])];
+  $("dKind").textContent = p.kind; $("dTitle").textContent = p.title;
+  $("dPrice").innerHTML = `${money(p.price)}<small>CAD</small>`;
+  $("dDesc").textContent = p.desc;
+  $("dList").innerHTML = p.features.map(f=>`<li>${f}</li>`).join("");
+  $("thumbs").innerHTML = media.map((m,k)=>{
+    if(m.t==="plate") return `<button type="button" data-m="${k}" aria-label="Product art"><div class="tplate"><img src="assets/logo.png" alt=""></div></button>`;
+    if(m.t==="img") return `<button type="button" data-m="${k}" aria-label="Screenshot ${k}"><img src="${m.src}" alt=""></button>`;
+    return `<button type="button" data-m="${k}" aria-label="Play trailer"><img src="assets/poster.jpg" alt=""><span class="tplay">▶</span></button>`;
+  }).join("");
+  showMedia(0); setTab("tAbout"); openOv("detailOv");
+}
+$("thumbs").addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(b) showMedia(Number(b.dataset.m)); });
+function setTab(id){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+  document.querySelectorAll(".tp").forEach(t=>t.classList.toggle("on",t.id===id));
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+$("dAdd").addEventListener("click",()=>addToCart(PRODUCTS[cur].id));
+
+/* ---------- cart ---------- */
+const KEY="xenonshop_cart_v2", MAXQ=5;
+let cart = (()=>{ try{ const s=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(s)?s.filter(i=>byId(i.id)&&Number.isInteger(i.qty)&&i.qty>0&&i.qty<=MAXQ):[]; }catch{ return []; } })();
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(cart)); }catch{} };
+const total=()=>cart.reduce((s,i)=>s+byId(i.id).price*i.qty,0);
+function addToCart(id){
+  const it=cart.find(i=>i.id===id);
+  if(it){ if(it.qty>=MAXQ){ toast("Maximum "+MAXQ+" per order."); return; } it.qty++; } else cart.push({id,qty:1});
+  save(); renderCart(); toast(byId(id).title+" added to your cart.");
+}
+function renderCart(){
+  $("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+  $("cartTotal").textContent = money(total());
+  $("toCheckout").disabled = !cart.length;
+  const box=$("cartItems");
+  if(!cart.length){
+    box.innerHTML=`<div class="empty"><img src="assets/cart.png" alt=""><h3>Your cart is empty</h3><p>Pick a product and it will show up here.</p></div>`; return;
+  }
+  box.innerHTML = cart.map(i=>{ const p=byId(i.id); return `
+    <div class="ci">${plate(p,"sm")}
+      <div><h3>${p.title}</h3><div class="p">${money(p.price*i.qty)} CAD</div>
+        <div class="act"><div class="qty"><button data-q="${i.id}" data-d="-1" aria-label="Fewer">−</button><span>${i.qty}</span><button data-q="${i.id}" data-d="1" aria-label="More">+</button></div>
+        <button class="rm" data-rm="${i.id}">Remove</button></div></div></div>`; }).join("");
+}
+$("cartItems").addEventListener("click",e=>{
+  const q=e.target.closest("[data-q]"), r=e.target.closest("[data-rm]");
+  if(q){ const it=cart.find(i=>i.id===q.dataset.q), d=Number(q.dataset.d); if(!it) return;
+    if(d>0 && it.qty>=MAXQ){ toast("Maximum "+MAXQ+" per order."); return; }
+    it.qty+=d; if(it.qty<=0) cart=cart.filter(i=>i!==it); save(); renderCart(); }
+  if(r){ cart=cart.filter(i=>i.id!==r.dataset.rm); save(); renderCart(); }
+});
+$("openCart").addEventListener("click",()=>{ renderCart(); openOv("cartOv"); });
+
+/* ---------- checkout ---------- */
+const API = (window.XENON_API || "").replace(/\/$/,"");
+$("toCheckout").addEventListener("click",()=>{
+  if(!cart.length) return;
+  closeOv("cartOv");
+  $("coTotal").textContent = money(total());
+  $("coForm").style.display=""; $("coDone").classList.remove("show");
+  openOv("coOv");
+});
+$("orderForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.currentTarget, d=new FormData(f), btn=$("coSubmit");
+  const email=String(d.get("email")||"").trim(), discord=String(d.get("discord")||"").trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast("Enter a valid email address."); return; }
+  if(discord.length<2){ toast("Enter your Discord username."); return; }
+  btn.disabled=true; btn.textContent="Creating order…";
+  try{
+    const res=await fetch(API+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,discord,giftCardType:String(d.get("giftCardType")),website:String(d.get("website")||""),items:cart.map(i=>({id:i.id,quantity:i.qty}))})});
+    const out=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(out.error||"Could not create your order.");
+    $("coCode").textContent=out.orderNumber;
+    $("claimCmd").textContent="/claim order:"+out.orderNumber;
+    $("coMsg").textContent=`Total ${money(out.total)} CAD. Your files stay locked until staff verify payment.`;
+    try{ localStorage.setItem("xenonshop_last_order",JSON.stringify({n:out.orderNumber,e:email})); }catch{}
+    $("coForm").style.display="none"; $("coDone").classList.add("show");
+    cart=[]; save(); renderCart(); f.reset();
+  }catch(err){
+    toast(err instanceof TypeError ? "The order server isn't reachable. Ask in Discord instead." : err.message);
+  }finally{ btn.disabled=false; btn.textContent="Create order"; }
+});
+$("copyCode").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText($("coCode").textContent); toast("Order number copied."); }catch{ toast("Copy failed. Select the number manually."); }
+});
+
+/* ---------- track order ---------- */
+$("trackForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d=new FormData(e.currentTarget), btn=$("trackBtn"), out=$("trackOut");
+  btn.disabled=true; btn.textContent="Checking…"; out.innerHTML="";
+  try{
+    const res=await fetch(API+"/api/orders/track",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({orderNumber:String(d.get("orderNumber")).trim(),email:String(d.get("email")).trim()})});
+    const o=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(o.error||"Order not found.");
+    const stage={pending:0,paid:1,delivered:2}[o.status];
+    const text={pending:"Waiting for payment",paid:"Payment verified, delivery coming",delivered:"Delivered",cancelled:"Cancelled"}[o.status];
+    const box=document.createElement("div"); box.className="status";
+    box.innerHTML=`<h4></h4><div class="meta"></div>`;
+    box.querySelector("h4").textContent=o.orderNumber+" · "+text;
+    box.querySelector(".meta").textContent=o.items.map(i=>i.title+(i.quantity>1?" ×"+i.quantity:"")).join(", ")+" · "+money(o.total);
+    if(o.status!=="cancelled"){
+      const pipe=document.createElement("div"); pipe.className="pipe";
+      pipe.innerHTML=[0,1,2].map(n=>`<i class="${n<=stage?"on":""}"></i>`).join("");
+      const lab=document.createElement("div"); lab.className="pipe-l"; lab.innerHTML="<span>Created</span><span>Paid</span><span>Delivered</span>";
+      box.append(pipe,lab);
+    }
+    if(o.status==="delivered" && o.downloads?.length){
+      const dl=document.createElement("div"); dl.className="dl";
+      o.downloads.forEach(x=>{ const a=document.createElement("a"); a.href=API+x.url; a.innerHTML="<span></span><span>Download</span>"; a.firstChild.textContent=x.title; dl.append(a); });
+      box.append(dl);
+      const n=document.createElement("p"); n.className="meta"; n.style.marginTop="10px"; n.textContent="Links expire "+new Date(o.expiresAt).toLocaleDateString()+"."; box.append(n);
+    }
+    out.append(box);
+  }catch(err){
+    out.innerHTML=""; const p=document.createElement("p"); p.className="meta"; p.style.color="var(--danger)";
+    p.textContent=err instanceof TypeError ? "The order server isn't reachable right now." : err.message; out.append(p);
+  }finally{ btn.disabled=false; btn.textContent="Check status"; }
+});
+try{ const l=JSON.parse(localStorage.getItem("xenonshop_last_order")||"null"); if(l){ const f=$("trackForm"); f.orderNumber.value=l.n; f.email.value=l.e; } }catch{}
+
+/* ---------- trailer ---------- */
+(function(){
+  const v=$("trailer"), pl=$("player"), pb=$("pPlay"), sb=$("pSound");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sync=()=>{ pl.classList.toggle("paused",v.paused); pb.textContent=v.paused?"Play":"Pause"; sb.textContent=v.muted?"Sound off":"Sound on"; };
+  pb.addEventListener("click",()=>{ v.paused?v.play().catch(()=>{}):v.pause(); });
+  sb.addEventListener("click",()=>{ v.muted=!v.muted; sync(); });
+  v.addEventListener("click",()=>pb.click());
+  ["play","pause","volumechange"].forEach(ev=>v.addEventListener(ev,sync));
+  if(!reduce && "IntersectionObserver" in window){
+    let userPaused=false; pb.addEventListener("click",()=>{ userPaused=v.paused; });
+    new IntersectionObserver(([en])=>{ if(en.isIntersecting){ if(!userPaused) v.play().catch(()=>{}); } else v.pause(); },{threshold:.4}).observe(pl);
+  }
+  sync();
+})();
+
+/* ---------- sync prices with the server (optional) ---------- */
+fetch(API+"/api/products").then(r=>r.ok?r.json():null).then(list=>{
+  if(!Array.isArray(list)) return;
+  list.forEach(s=>{ const p=byId(s.id); if(p && Number.isFinite(s.price)) p.price=s.price; });
+  renderProducts(); renderCart();
+}).catch(()=>{});
+
+renderProducts(); renderCart();
+</script>
+</body>
+</html>
