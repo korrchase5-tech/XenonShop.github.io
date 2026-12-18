@@ -1711,30 +1711,54 @@ container.addEventListener("wheel", event => {
 }, { passive: false });
 
 container.addEventListener("pointerdown", event => {
+    // Only begin dragging with the primary mouse button. Do not hijack clicks
+    // on buttons or other interactive controls inside a product card.
+    if (event.button !== 0 || event.target.closest("button, a, input, select, textarea")) return;
+
     dragging = true;
     movedWhileDragging = false;
     dragStartX = event.clientX;
     dragStartRotation = currentRotation;
-    container.setPointerCapture(event.pointerId);
+    // Do not use setPointerCapture here: pointer capture can retarget the
+    // browser's click event and prevent product buttons from receiving it.
 });
 
 container.addEventListener("pointermove", event => {
     if (!dragging) return;
 
     const difference = event.clientX - dragStartX;
-
-    if (Math.abs(difference) > 6) movedWhileDragging = true;
-
-    currentRotation = dragStartRotation + difference * .008;
-    updateCarousel();
+    if (Math.abs(difference) > 6) {
+        movedWhileDragging = true;
+        currentRotation = dragStartRotation + difference * .008;
+        updateCarousel();
+    }
 });
 
-container.addEventListener("pointerup", () => {
+function endCarouselDrag() {
+    if (!dragging) return;
     dragging = false;
-    setTimeout(() => movedWhileDragging = false, 80);
-});
+    // Keep the flag through the click event generated after pointerup so a
+    // drag never accidentally opens a product.
+    setTimeout(() => { movedWhileDragging = false; }, 0);
+}
 
-container.addEventListener("pointercancel", () => dragging = false);
+container.addEventListener("pointerup", endCarouselDrag);
+container.addEventListener("pointercancel", endCarouselDrag);
+
+// Clicking anywhere on a visible product card opens its preview. The explicit
+// View Product button continues to work and stops this event from bubbling.
+cards.forEach(card => {
+    card.addEventListener("click", event => {
+        if (movedWhileDragging) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        if (event.target.closest("button")) return;
+        const index = Number(card.dataset.index);
+        if (Number.isInteger(index)) openProduct(index, event);
+    });
+});
 
 document.addEventListener("keydown", event => {
     const detailOpen = document.getElementById("detailOverlay").classList.contains("open");
