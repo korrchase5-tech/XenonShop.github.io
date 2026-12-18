@@ -138,6 +138,13 @@ button:focus-visible, a:focus-visible {
     object-fit: contain;
 }
 
+.cart-btn .cart-button-icon {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+    display: block;
+}
+
 .cart-count {
     min-width: 19px;
     height: 19px;
@@ -984,6 +991,14 @@ button:focus-visible, a:focus-visible {
     box-shadow: 0 12px 25px rgba(0,0,0,.3);
 }
 
+.cart-empty .empty-icon img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(5px 7px 5px rgba(0,0,0,.4));
+}
+
 .cart-empty h3 {
     color: white;
     font-size: 14px;
@@ -1232,8 +1247,10 @@ footer span { color: var(--green); }
             <span>Discord</span>
         </a>
 
-        <button class="cart-btn" onclick="openCart()">
-            Cart <span class="cart-count" id="cartCount">0</span>
+        <button class="cart-btn" type="button" onclick="openCart()" aria-label="Open shopping cart">
+            <img src="./cart.png" alt="" class="cart-button-icon">
+            <span>Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
         </button>
     </div>
 </header>
@@ -1285,7 +1302,7 @@ footer span { color: var(--green); }
                 <div class="product-category">VR Development</div>
                 <h3>Z.E.N.O.X Locomotion</h3>
                 <p>A Gorilla Tag physics locomotion kit for VR game development.</p>
-                <button class="view-product" onclick="openProduct(0,event)">View Product ↗</button>
+                <button type="button" class="view-product" onclick="openProduct(0,event)">View Product ↗</button>
             </article>
 
             <article class="product-card" data-category="software" data-index="1">
@@ -1295,7 +1312,7 @@ footer span { color: var(--green); }
                 <div class="product-category">Game Protection</div>
                 <h3>Z.E.N.O.X Game Protection</h3>
                 <p>Protection against players attempting to modify game files or cheat.</p>
-                <button class="view-product" onclick="openProduct(1,event)">View Product ↗</button>
+                <button type="button" class="view-product" onclick="openProduct(1,event)">View Product ↗</button>
             </article>
 
             <article class="product-card" data-category="assets" data-index="2">
@@ -1305,7 +1322,7 @@ footer span { color: var(--green); }
                 <div class="product-category">Quest Optimization</div>
                 <h3>Z.E.N.O.X Optimization</h3>
                 <p>Very advanced optimization designed for all Quest headsets, brought to you by Z.E.N.O.X.</p>
-                <button class="view-product" onclick="openProduct(2,event)">View Product ↗</button>
+                <button type="button" class="view-product" onclick="openProduct(2,event)">View Product ↗</button>
             </article>
 
         </div>
@@ -1610,6 +1627,20 @@ document.addEventListener("keydown", event => {
 
 /* PRODUCT PREVIEW */
 
+/*
+ * The carousel listens for pointer events to rotate while dragging.
+ * Stop those pointer events at the View Product buttons so a normal
+ * button click always opens the correct product preview.
+ */
+document.querySelectorAll(".view-product").forEach(button => {
+    button.addEventListener("pointerdown", event => event.stopPropagation());
+    button.addEventListener("pointerup", event => event.stopPropagation());
+    button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+    });
+});
+
 let currentProductIndex = 0;
 
 function openProduct(index, event) {
@@ -1762,7 +1793,7 @@ function renderCart() {
     if (cart.length === 0) {
         cartItems.innerHTML = `
             <div class="cart-empty">
-                <div class="empty-icon">🛒</div>
+                <div class="empty-icon"><img src="./cart.png" alt="Shopping cart"></div>
                 <h3>Your cart is empty</h3>
                 <p>Looks like you haven't added any products yet.</p>
             </div>
