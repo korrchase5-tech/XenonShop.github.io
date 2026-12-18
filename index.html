@@ -138,13 +138,6 @@ button:focus-visible, a:focus-visible {
     object-fit: contain;
 }
 
-.cart-btn .cart-button-icon {
-    width: 19px;
-    height: 19px;
-    object-fit: contain;
-    display: block;
-}
-
 .cart-count {
     min-width: 19px;
     height: 19px;
@@ -991,14 +984,6 @@ button:focus-visible, a:focus-visible {
     box-shadow: 0 12px 25px rgba(0,0,0,.3);
 }
 
-.cart-empty .empty-icon img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(5px 7px 5px rgba(0,0,0,.4));
-}
-
 .cart-empty h3 {
     color: white;
     font-size: 14px;
@@ -1224,6 +1209,110 @@ footer span { color: var(--green); }
         animation-duration: .01ms !important;
     }
 }
+
+/* SECURE CHECKOUT + CAD PRICES */
+.product-price {
+    margin-top: 13px;
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -.4px;
+}
+.product-price span {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-left: 4px;
+}
+.detail-price {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 900;
+    margin-top: 13px;
+}
+.cart-line-price {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+.cart-total-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 14px 0 8px;
+    border-top:1px solid var(--border);
+    color:#dce9df;
+    font-size:12px;
+    font-weight:800;
+}
+.cart-total-row strong { color:var(--green); font-size:18px; }
+.cart-footer p { margin-bottom: 10px; }
+.cart-checkout:disabled { opacity:.4; cursor:not-allowed; }
+
+.checkout-overlay {
+    position:fixed; inset:0; z-index:500; display:flex; align-items:center;
+    justify-content:center; padding:20px; background:rgba(0,0,0,.88);
+    backdrop-filter:blur(16px); opacity:0; visibility:hidden; pointer-events:none;
+    transition:.25s; overflow-y:auto;
+}
+.checkout-overlay.open { opacity:1; visibility:visible; pointer-events:auto; }
+.checkout-panel {
+    width:min(540px,100%); max-height:92vh; overflow:auto;
+    background:linear-gradient(145deg,#142019,#070c09);
+    border:1px solid rgba(66,255,145,.25); border-radius:17px;
+    padding:28px; box-shadow:0 30px 90px rgba(0,0,0,.65);
+    transform:translateY(18px) scale(.98); transition:.25s;
+}
+.checkout-overlay.open .checkout-panel { transform:translateY(0) scale(1); }
+.checkout-head { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:8px; }
+.checkout-head h2 { font-size:22px; font-weight:900; }
+.checkout-head h2 span { color:var(--green); }
+.checkout-close {
+    width:35px;height:35px;border-radius:8px;border:1px solid var(--border);
+    background:#17221a;color:white;font-size:20px;
+}
+.checkout-intro { color:var(--muted); font-size:10px; line-height:1.8; margin-bottom:20px; }
+.checkout-form { display:grid; gap:13px; }
+.checkout-form label { display:grid; gap:7px; color:#cbd8ce; font-size:10px; font-weight:800; }
+.checkout-form input, .checkout-form select {
+    width:100%; border:1px solid rgba(255,255,255,.12); border-radius:8px;
+    padding:13px 12px; background:#080e0a; color:white; font:inherit; font-size:12px;
+    outline:none;
+}
+.checkout-form input:focus, .checkout-form select:focus { border-color:var(--green); }
+.checkout-summary {
+    padding:14px; border:1px solid var(--border); border-radius:9px;
+    background:rgba(255,255,255,.025); display:flex; justify-content:space-between;
+    align-items:center; font-size:11px; font-weight:800;
+}
+.checkout-summary strong { color:var(--green); font-size:18px; }
+.checkout-warning {
+    padding:12px; border:1px solid rgba(66,255,145,.18); border-radius:8px;
+    color:#aab5ad; background:rgba(66,255,145,.045); font-size:9px; line-height:1.8;
+}
+.checkout-submit {
+    width:100%; border:0; border-radius:9px; padding:14px;
+    color:#031008; background:linear-gradient(135deg,#6affaa,#29e77c);
+    font-size:11px; font-weight:900; box-shadow:0 5px 0 #15964b;
+}
+.checkout-submit:disabled { opacity:.5; cursor:wait; }
+.checkout-success { display:none; padding-top:10px; }
+.checkout-success.show { display:block; }
+.order-code {
+    padding:14px; border-radius:9px; background:#050906; border:1px dashed var(--green);
+    color:var(--green); font-size:18px; font-weight:900; text-align:center; margin:13px 0;
+    letter-spacing:1px;
+}
+.checkout-success p { color:var(--muted); font-size:10px; line-height:1.9; }
+.checkout-discord {
+    display:block; text-align:center; padding:13px; margin-top:15px;
+    border-radius:9px; background:#5865F2; color:white; font-size:11px; font-weight:900;
+}
+@media(max-width:600px) {
+    .checkout-panel { padding:20px; }
+}
+
 </style>
 </head>
 
@@ -1242,15 +1331,13 @@ footer span { color: var(--green); }
     </nav>
 
     <div class="nav-actions">
-        <a class="discord-btn" href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener">
+        <a class="discord-btn" href="https://discord.gg/xqMFu6vAwU" target="_blank" rel="noopener">
             <img src="./Discord.png" alt="Discord" onerror="this.style.display='none'">
             <span>Discord</span>
         </a>
 
-        <button class="cart-btn" type="button" onclick="openCart()" aria-label="Open shopping cart">
-            <img src="./cart.png" alt="" class="cart-button-icon">
-            <span>Cart</span>
-            <span class="cart-count" id="cartCount">0</span>
+        <button class="cart-btn" onclick="openCart()">
+            Cart <span class="cart-count" id="cartCount">0</span>
         </button>
     </div>
 </header>
@@ -1302,7 +1389,8 @@ footer span { color: var(--green); }
                 <div class="product-category">VR Development</div>
                 <h3>Z.E.N.O.X Locomotion</h3>
                 <p>A Gorilla Tag physics locomotion kit for VR game development.</p>
-                <button type="button" class="view-product" onclick="openProduct(0,event)">View Product ↗</button>
+                <div class="product-price">CA$25.00 <span>CAD</span></div>
+                <button class="view-product" onclick="openProduct(0,event)">View Product ↗</button>
             </article>
 
             <article class="product-card" data-category="software" data-index="1">
@@ -1312,7 +1400,8 @@ footer span { color: var(--green); }
                 <div class="product-category">Game Protection</div>
                 <h3>Z.E.N.O.X Game Protection</h3>
                 <p>Protection against players attempting to modify game files or cheat.</p>
-                <button type="button" class="view-product" onclick="openProduct(1,event)">View Product ↗</button>
+                <div class="product-price">CA$15.00 <span>CAD</span></div>
+                <button class="view-product" onclick="openProduct(1,event)">View Product ↗</button>
             </article>
 
             <article class="product-card" data-category="assets" data-index="2">
@@ -1322,7 +1411,8 @@ footer span { color: var(--green); }
                 <div class="product-category">Quest Optimization</div>
                 <h3>Z.E.N.O.X Optimization</h3>
                 <p>Very advanced optimization designed for all Quest headsets, brought to you by Z.E.N.O.X.</p>
-                <button type="button" class="view-product" onclick="openProduct(2,event)">View Product ↗</button>
+                <div class="product-price">CA$10.00 <span>CAD</span></div>
+                <button class="view-product" onclick="openProduct(2,event)">View Product ↗</button>
             </article>
 
         </div>
@@ -1387,6 +1477,7 @@ footer span { color: var(--green); }
             <div class="detail-label" id="detailCategory">VR DEVELOPMENT</div>
             <h2 id="detailTitle">Z.E.N.O.X Locomotion</h2>
             <p class="detail-subtitle" id="detailSubtitle"></p>
+            <div class="detail-price" id="detailPrice"></div>
 
             <div class="tabs">
                 <button class="tab-btn active" id="aboutTab" onclick="switchTab('about')">About</button>
@@ -1412,7 +1503,7 @@ footer span { color: var(--green); }
                 <h3>Available payment methods</h3>
                 <p>Choose from the available purchasing options below.</p>
 
-                <div class="payment-option gift-option" onclick="showToast('Contact us on Discord to purchase with gift cards!')">
+                <div class="payment-option gift-option" onclick="showToast('Select Steam or Visa gift cards during checkout, then contact staff in Discord with your order number.')">
                     <img src="./Giftcards.png" alt="Gift Cards"
                          onerror="this.onerror=null;this.src='./Giftcards.PNG';">
                     <div>
@@ -1452,15 +1543,48 @@ footer span { color: var(--green); }
         <div class="cart-items" id="cartItems"></div>
 
         <div class="cart-footer">
-            <p>
-                Your cart is saved in this browser. Prices and payment are confirmed
-                through our Discord support.
-            </p>
+            <div class="cart-total-row"><span>Order total (CAD)</span><strong id="cartTotal">CA$0.00</strong></div>
+            <p>Pay with Steam or Visa gift cards. Your order is created first; staff verify payment before releasing your download.</p>
             <button class="cart-checkout" id="checkoutButton" onclick="checkout()">
-                Continue to Checkout ↗
+                Purchase Through Discord ↗
             </button>
         </div>
     </aside>
+</div>
+
+
+<div class="checkout-overlay" id="checkoutOverlay" onclick="checkoutOverlayClick(event)">
+  <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="checkout-head">
+      <h2 id="checkoutTitle">Secure <span>Checkout.</span></h2>
+      <button class="checkout-close" type="button" onclick="closeCheckout()" aria-label="Close checkout">×</button>
+    </div>
+    <p class="checkout-intro">To purchase, join our Discord and contact staff. Steam and Visa gift cards are accepted.</p>
+    <form class="checkout-form" id="checkoutForm">
+      <label>Your email
+        <input name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <label>Discord username
+        <input name="discord" type="text" maxlength="80" placeholder="username" required>
+      </label>
+      <label>Gift card type
+        <select name="giftCardType" required>
+          <option value="Steam">Steam gift card</option>
+          <option value="Visa">Visa gift card</option>
+        </select>
+      </label>
+      <div class="checkout-summary"><span>Total to pay (CAD)</span><strong id="checkoutTotal">CA$0.00</strong></div>
+      <div class="checkout-warning">Do not enter or send gift-card codes on this website. After creating your order, contact staff in our Discord and provide your order number. Staff will explain how to submit payment proof safely.</div>
+      <button class="checkout-submit" id="checkoutSubmit" type="submit">Create Order ↗</button>
+    </form>
+    <div class="checkout-success" id="checkoutSuccess">
+      <div class="hero-badge">ORDER CREATED</div>
+      <h3>Your order is waiting for payment.</h3>
+      <div class="order-code" id="createdOrderCode">XEN-000000</div>
+      <p id="createdOrderMessage">Join our Discord and give staff your order number. Your download is not available until payment is verified.</p>
+      <a class="checkout-discord" href="https://discord.gg/xqMFu6vAwU" target="_blank" rel="noopener">Continue to XenonShop Discord ↗</a>
+    </div>
+  </section>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1471,6 +1595,7 @@ footer span { color: var(--green); }
 const products = [
     {
         id: "locomotion",
+        price: 25,
         title: "Z.E.N.O.X Locomotion",
         category: "VR Development",
         subtitle: "A Gorilla Tag physics locomotion kit designed for VR game development.",
@@ -1485,6 +1610,7 @@ const products = [
     },
     {
         id: "protection",
+        price: 15,
         title: "Z.E.N.O.X Game Protection",
         category: "Game Protection",
         subtitle: "Protection for your game and its files.",
@@ -1494,6 +1620,7 @@ const products = [
     },
     {
         id: "optimization",
+        price: 10,
         title: "Z.E.N.O.X Optimization",
         category: "Quest Optimization",
         subtitle: "Advanced optimization for Quest headsets.",
@@ -1627,20 +1754,6 @@ document.addEventListener("keydown", event => {
 
 /* PRODUCT PREVIEW */
 
-/*
- * The carousel listens for pointer events to rotate while dragging.
- * Stop those pointer events at the View Product buttons so a normal
- * button click always opens the correct product preview.
- */
-document.querySelectorAll(".view-product").forEach(button => {
-    button.addEventListener("pointerdown", event => event.stopPropagation());
-    button.addEventListener("pointerup", event => event.stopPropagation());
-    button.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-    });
-});
-
 let currentProductIndex = 0;
 
 function openProduct(index, event) {
@@ -1657,6 +1770,7 @@ function openProduct(index, event) {
     document.getElementById("detailTitle").textContent = product.title;
     document.getElementById("detailCategory").textContent = product.category;
     document.getElementById("detailSubtitle").textContent = product.subtitle;
+    document.getElementById("detailPrice").textContent = `CA$${product.price.toFixed(2)} CAD`;
     document.getElementById("detailDescription").textContent = product.description;
 
     const mainPreview = document.getElementById("mainPreview");
@@ -1789,11 +1903,17 @@ function renderCart() {
 
     document.getElementById("cartCount").textContent = count;
     document.getElementById("checkoutButton").disabled = cart.length === 0;
+    const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+    }, 0);
+    const totalNode = document.getElementById("cartTotal");
+    if (totalNode) totalNode.textContent = `CA$${total.toFixed(2)}`;
 
     if (cart.length === 0) {
         cartItems.innerHTML = `
             <div class="cart-empty">
-                <div class="empty-icon"><img src="./cart.png" alt="Shopping cart"></div>
+                <div class="empty-icon">🛒</div>
                 <h3>Your cart is empty</h3>
                 <p>Looks like you haven't added any products yet.</p>
             </div>
@@ -1827,6 +1947,10 @@ function renderCart() {
         const category = document.createElement("p");
         category.textContent = product.category;
 
+        const price = document.createElement("div");
+        price.className = "cart-line-price";
+        price.textContent = `CA$${(product.price * item.quantity).toFixed(2)} CAD`;
+
         const actions = document.createElement("div");
         actions.className = "cart-item-actions";
 
@@ -1857,7 +1981,7 @@ function renderCart() {
         remove.addEventListener("click", () => removeFromCart(item.id));
 
         actions.append(quantity, remove);
-        info.append(title, category, actions);
+        info.append(title, category, price, actions);
         card.append(imageBox, info);
         cartItems.appendChild(card);
     });
@@ -1885,23 +2009,75 @@ function restoreBodyScroll() {
     document.body.style.overflow = detailOpen || cartOpen ? "hidden" : "";
 }
 
-/* CHECKOUT */
+/* CHECKOUT: ORDER TOTALS ARE RE-CHECKED BY THE SERVER */
 
+function openCheckout() {
+    if (!cart.length) {
+        showToast("Your cart is empty.");
+        return;
+    }
+    const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+    }, 0);
+    document.getElementById("checkoutTotal").textContent = `CA$${total.toFixed(2)}`;
+    document.getElementById("checkoutForm").style.display = "grid";
+    document.getElementById("checkoutSuccess").classList.remove("show");
+    document.getElementById("checkoutOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+function closeCheckout() {
+    document.getElementById("checkoutOverlay").classList.remove("open");
+    restoreBodyScroll();
+}
+function checkoutOverlayClick(event) {
+    if (event.target.id === "checkoutOverlay") closeCheckout();
+}
 function checkout() {
     if (cart.length === 0) {
         showToast("Your cart is empty.");
         return;
     }
 
-    const discordLink = "YOUR_DISCORD_INVITE_LINK";
-
-    if (!discordLink || discordLink === "YOUR_DISCORD_INVITE_LINK") {
-        showToast("Add your Discord invite link to the HTML first.");
-        return;
-    }
-
-    window.open(discordLink, "_blank", "noopener");
+    // Send customers straight to XenonShop Discord to arrange payment.
+    window.location.href = "https://discord.gg/xqMFu6vAwU";
 }
+document.getElementById("checkoutForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = document.getElementById("checkoutSubmit");
+    const data = new FormData(form);
+    const payload = {
+        email: String(data.get("email") || "").trim(),
+        discord: String(data.get("discord") || "").trim(),
+        giftCardType: String(data.get("giftCardType") || ""),
+        items: cart.map(item => ({ id: item.id, quantity: item.quantity }))
+    };
+    submit.disabled = true;
+    submit.textContent = "Creating order...";
+    try {
+        const response = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Could not create your order.");
+        document.getElementById("createdOrderCode").textContent = result.orderNumber;
+        document.getElementById("createdOrderMessage").textContent =
+            `Order total: CA$${Number(result.total).toFixed(2)} CAD. Join Discord and give staff order ${result.orderNumber}. Your files stay locked until staff verify payment.`;
+        form.style.display = "none";
+        document.getElementById("checkoutSuccess").classList.add("show");
+        cart = [];
+        saveCart();
+        renderCart();
+    } catch (error) {
+        showToast(error.message || "Checkout failed. Please try again.");
+    } finally {
+        submit.disabled = false;
+        submit.textContent = "Create Order ↗";
+    }
+});
 
 /* TOAST */
 
